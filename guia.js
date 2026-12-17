@@ -16,7 +16,7 @@ const guide = {
       build: panel.querySelector('.build'), lastTest: latestTest(panel),
       mark: title.querySelector('img'), name: title.textContent,
       label: title.dataset.tab || title.textContent,
-      template: panel.dataset.template, clip: panel.dataset.clip,
+      template: panel.dataset.template, clip: panel.dataset.clip, replay: panel.dataset.replay,
       alternates: panel.dataset.rotation?.split(' ') || []
     };
   })
@@ -52,6 +52,7 @@ const note = byId('chapter-note');
 const transport = document.querySelector('.transport');
 let view = 'clip';
 let current;
+let onConsole = false;
 let advancing = stream || !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function latestTest(panel) {
@@ -92,12 +93,16 @@ function renderStandings() {
 
 function showCheckpoint(item) {
   for (const step of guide.checkpoints) {
-    if (step.id === item.reached) step.setAttribute('aria-current', 'step');
+    if (step.id === (onConsole ? item.hardware : item.reached)) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
   }
 }
 
 function updateBuild() {
+  if (onConsole) {
+    byId('stamp').textContent = 'Manual play · Dec 17, 2026 · 04:40 UTC';
+    return;
+  }
   const build = current.build.cloneNode(true);
   const time = build.querySelector('time');
   if (time) {
@@ -115,7 +120,7 @@ function updateBuild() {
 
 function showLastProof(item) {
   const label = byId('last-proof');
-  label.hidden = !item.lastTest;
+  label.hidden = onConsole || !item.lastTest;
   if (item.lastTest) {
     const stamp = new Date(item.lastTest);
     const date = stamp.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -154,7 +159,7 @@ async function refreshProofs() {
       const date = latestTest(panel);
       if (!date || (item.lastTest && date < item.lastTest)) continue;
       item.lastTest = date;
-      const { reached, hardware, clip, rotation } = panel.dataset;
+      const { reached, hardware, clip, rotation, replay } = panel.dataset;
       if (reached !== item.reached && guide.checkpoints.some(step => step.id === reached)) {
         item.reached = reached;
         standingsChanged = true;
@@ -164,11 +169,14 @@ async function refreshProofs() {
         standingsChanged = true;
       }
       // Adopt only local, versioned excerpts. The active video finishes its turn.
-      if (!clip || clip === item.clip) continue;
+      if (!clip || (clip === item.clip && replay === item.replay)) continue;
       const sources = [clip, ...(rotation?.split(' ') || [])];
       const names = ['', '-cell', '-choice'];
       if (sources.length !== names.length || !sources.every((src, i) =>
         src.split('?')[0] === 'media/' + item.panel.id + names[i] + '.mp4' && /\?v=\d{14}$/.test(src))) continue;
+      if (replay && !/^media\/n64-replay\.mp4\?v=\d{14}$/.test(replay)) continue;
+      if (replay && item.clip !== clip) turns.set(item, 0);
+      item.replay = replay;
       item.clip = clip;
       item.alternates = sources.slice(1);
       if (!turns.has(item)) turns.set(item, 0);
@@ -194,7 +202,7 @@ function neighbor(step) {
 
 function showClock(seconds) {
   bar.value = seconds;
-  const format = value => '0:' + String(Math.floor(value)).padStart(2, '0');
+  const format = value => Math.floor(value / 60) + ':' + String(Math.floor(value % 60)).padStart(2, '0');
   byId('clock').textContent = format(bar.value) + ' / ' + format(bar.max);
 }
 
@@ -233,12 +241,14 @@ for (const item of platforms) {
       if (saved !== null && /^\d+$/.test(saved)) turn = Number(saved);
     } catch { /* Storage can be unavailable in private browsing. */ }
   }
-  turns.set(item, turn);
+  turns.set(item, item.replay ? 0 : turn);
 }
 
 function sourceFor(item) {
+  if (view === 'replay' && item.replay) return item.replay;
   if (!stream || !item.alternates.length) return item.clip;
-  return [item.clip, ...item.alternates][turns.get(item) % (1 + item.alternates.length)];
+  const sources = [item.clip, item.replay, ...item.alternates].filter(Boolean);
+  return sources[turns.get(item) % sources.length];
 }
 
 function prepare(video, source) {
@@ -316,7 +326,18 @@ function select(item) {
     chapter.load();
   }
   note.hidden = chapter.hidden = true;
-  transport.hidden = view !== 'clip';
+  const replay = chapters.querySelector('[data-view="replay"]');
+  replay.hidden = !item.replay;
+  chapters.querySelector('[data-view="clip"]').textContent = item.replay ? 'Real N64' : 'Last 30 seconds';
+  if (view === 'replay' && !item.replay) {
+    view = 'clip';
+    for (const button of chapters.children) button.setAttribute('aria-pressed', String(button.dataset.view === view));
+  }
+  transport.hidden = view !== 'clip' && view !== 'replay';
+  const source = sourceFor(item);
+  onConsole = Boolean(item.replay && source === item.clip && !transport.hidden);
+  item.panel.classList.toggle('on-console', onConsole);
+  byId('progress').querySelector('.legenda').hidden = onConsole;
   current = item;
   for (const platform of platforms) {
     const selected = platform === item;
@@ -331,12 +352,12 @@ function select(item) {
   if (stream) showLastProof(item);
   for (const [id, template] of guide.templates) template.hidden = id !== item.template;
   const profile = byId('profile');
-  profile.textContent = guide.templates.get(item.template).querySelector('h3').textContent;
+  profile.textContent = onConsole ? 'Real hardware' : guide.templates.get(item.template).querySelector('h3').textContent;
   profile.href = stream ? '?' : '#' + item.template;
   const name = document.createElement('span');
   name.textContent = item.name;
   byId('console').replaceChildren(item.mark.cloneNode(), name);
-  if (view !== 'clip') return showChapter(item);
+  if (transport.hidden) return showChapter(item);
   playbackState(false);
   const next = neighbor(1);
   byId('queue').textContent = 'Next · ' + next.label;
@@ -347,8 +368,7 @@ function select(item) {
   }
 
   notice.hidden = true;
-  bar.max = guide.gameplaySeconds;
-  const source = sourceFor(item);
+  bar.max = onConsole ? 175.813 : guide.gameplaySeconds;
   if (stream && item.alternates.length) {
     const turn = turns.get(item) + 1;
     turns.set(item, turn);
@@ -361,7 +381,7 @@ function select(item) {
   }
   player.hidden = false;
   player.removeAttribute('aria-hidden');
-  player.setAttribute('aria-label', item.name + (stream ? ' · 30 seconds of campaign gameplay' : ' · Last 30 seconds of the Combat route'));
+  player.setAttribute('aria-label', onConsole ? 'Nintendo 64 on real hardware' : item.name + (stream ? ' · 30 seconds of campaign gameplay' : ' · Last 30 seconds of the Combat route'));
   standby.hidden = true;
   standby.setAttribute('aria-hidden', 'true');
   prepare(player, source);
@@ -373,7 +393,9 @@ function select(item) {
 
 for (const video of [player, standby]) {
   video.addEventListener('timeupdate', () => {
-    if (video === player && !video.hidden) showClock(video.currentTime);
+    if (video !== player || video.hidden) return;
+    if (Number.isFinite(video.duration) && video.duration > 0) bar.max = video.duration;
+    showClock(video.currentTime);
   });
   video.addEventListener('playing', () => {
     if (video !== player || video.hidden || video.paused) return;
@@ -443,4 +465,5 @@ if (stream) {
 updateCoverage(document);
 renderStandings();
 setInterval(updateBuild, 60000);
-select(platforms.find(item => '#' + item.panel.id === location.hash) || platforms[0]);
+const featured = stream && platforms.find(item => item.replay);
+select(platforms.find(item => '#' + item.panel.id === location.hash) || featured || platforms[0]);

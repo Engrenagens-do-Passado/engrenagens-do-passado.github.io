@@ -550,7 +550,11 @@ html.stream {
 .broadcast .transport { height: 2.6rem; }
 .broadcast .transport button { height: 2.4rem; }
 .broadcast #specs p { font-size: .98rem; }
-.broadcast #specs article:has(.boot) > p:nth-of-type(2) { display: none; }
+.broadcast #specs article:has(.boot) > p:has(+ .build),
+.broadcast #specs article:not(.on-console) > .physical,
+.broadcast #specs article.on-console > p:not(.physical) { display: none; }
+.broadcast #specs article.on-console > p.physical { display: block; }
+#stamp:not(:has(.build)) { padding-block: .3rem; font: 700 1.15rem/1.1 var(--display); color: var(--cinza); }
 .broadcast .legenda { border: 0; padding: 0; font-size: .875rem; }
 @media (max-width: 56rem) {
   .stream .mecanismo { opacity: .5; }

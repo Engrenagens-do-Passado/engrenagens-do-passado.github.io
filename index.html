@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="oficina.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="roda.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=passage1">
-  <script src="guia.js?v=passage1" defer></script>
+  <link rel="stylesheet" href="style.css?v=console1">
+  <script src="guia.js?v=console1" defer></script>
 </head>
 <body id="topo">
   <a class="atalho" href="#progress">Skip to campaign progress</a>
@@ -117,6 +117,7 @@
         </div>
         <div id="chapters" role="group" aria-label="Gameplay view" hidden>
           <button data-view="clip" aria-pressed="true">Last 30 seconds</button>
+          <button data-view="replay" hidden>Gopher64</button>
           <button data-view="menu" aria-pressed="false">Main menu</button>
           <button data-view="run" aria-pressed="false">Full gameplay</button>
         </div>
@@ -307,7 +308,7 @@
             <div><h3>Prison hall</h3><p>The camera tilts up to the skylight and back to Marcus.</p></div>
           </li>
           <li id="door"><time datetime="PT162S">02:42</time>
-            <div><h3>Jammed door</h3><p>Marcus kicks the door open after 2,064 inputs.</p></div>
+            <div><h3>Jammed door</h3><p>Marcus kicks the door open.</p></div>
           </li>
           <li id="passage" aria-current="step"><time datetime="PT167S">02:47</time>
             <div><h3>Through the doorway</h3><p>Marcus crosses the threshold and turns right.</p></div>
@@ -322,14 +323,15 @@
       </section>
       <section id="specs" aria-labelledby="tested">
         <div class="chamada"><h2 id="tested">Platform tests</h2></div>
-        <article id="ps1" data-reached="passage" data-template="template-ps1" data-clip="media/ps1.mp4?v=20261217044139" data-rotation="media/ps1-cell.mp4?v=20261217044139 media/ps1-choice.mp4?v=20261217044139">
+        <article id="ps1" data-reached="passage" data-template="template-ps1" data-clip="media/ps1.mp4?v=20261217044833" data-rotation="media/ps1-cell.mp4?v=20261217044833 media/ps1-choice.mp4?v=20261217044833">
           <h3 data-tab="PS1"><img class="mark ps1" src="logos/ps1.svg" alt="">PlayStation</h3>
           <p>Tested in <b>DuckStation</b> · 2 MiB RAM · 320 × 240</p>
           <p>Studio movies use MDEC BS v2 video and SPU ADPCM audio.</p>
-          <p class="build">Built <time datetime="2026-12-17T04:38:09Z">Dec 17, 2026 · 04:38 UTC</time></p>
+          <p class="build">Built <time datetime="2026-12-17T04:45:03Z">Dec 17, 2026 · 04:45 UTC</time></p>
           <p class="boot"><b>Standalone boot</b> · Movement and camera control in the cell.</p>
           <details class="proofs passage">
-            <summary>5 verified extended replays</summary>
+            <summary>6 verified extended replays</summary>
+            <p><time datetime="2026-12-17T04:48:33Z">Dec 17, 2026 · 04:48:33 UTC</time> Through the doorway · 2,212 inputs</p>
             <p><time datetime="2026-12-17T04:41:39Z">Dec 17, 2026 · 04:41:39 UTC</time> Through the doorway · 2,212 inputs</p>
             <p><time datetime="2026-12-17T04:23:41Z">Dec 17, 2026 · 04:23:41 UTC</time> Through the doorway · 2,212 inputs</p>
             <p><time datetime="2026-12-17T04:16:00Z">Dec 17, 2026 · 04:16:00 UTC</time> Through the doorway · 2,212 inputs</p>
@@ -438,8 +440,10 @@
           <p>No campaign test results available yet.</p>
           <p class="build">Build date unavailable</p>
         </article>
-        <article id="n64" data-reached="passage" data-template="template-ps1" data-clip="media/n64.mp4?v=20261217035830" data-rotation="media/n64-cell.mp4?v=20261217035830 media/n64-choice.mp4?v=20261217035830">
+        <article id="n64" data-hardware="door" data-reached="passage" data-template="template-ps1" data-clip="media/n64.mp4?v=20261217044042" data-replay="media/n64-replay.mp4?v=20261217035830" data-rotation="media/n64-cell.mp4?v=20261217035830 media/n64-choice.mp4?v=20261217035830">
           <h3 data-tab="N64"><img class="mark n64" src="logos/n64.svg" alt="">Nintendo 64</h3>
+          <p class="physical"><b>Real Nintendo 64</b> · 8 MiB RAM</p>
+          <p class="physical">The player opened the door in a manual run.</p>
           <p>Tested in <b>Gopher64</b> · 4 MiB RAM · 320 × 240</p>
           <p>Studio movies use MPEG-1 video and big-endian PCM16 audio.</p>
           <p class="build">Built <time datetime="2026-12-17T03:54:55Z">Dec 17, 2026 · 03:54 UTC</time></p>
@@ -543,7 +547,7 @@
   <footer class="folha">
     <details>
       <summary>How we test the campaign</summary>
-      <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. Replay history lists recording times in UTC. The highlights show the last 30 seconds of the featured replay. Stream view rotates three silent excerpts per platform. The first 2,064 inputs end at the door. Extended replays continue for another 148 inputs.</p>
+      <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. Replay history lists recording times in UTC. The highlights show the last 30 seconds of the featured replay. Stream view rotates three silent excerpts per platform. Nintendo 64 also shows a separate recording from an 8 MiB console. The Gopher64 replay uses 4 MiB. The first 2,064 inputs end at the door. Extended replays continue for another 148 inputs.</p>
       <p>Standings compare verified campaign checkpoints. The leader sets the 100% mark. Progress counts all verified steps. Real HW counts only steps verified on the target hardware, including native Windows runs. A zero means no steps have been verified in that category. “Built by” gives the latest possible build time based on the test log.</p>
       <p>Standalone boot tests use separate builds and external controller input in emulators. They do not count toward campaign progress. We test the Training choice and firing separately. Emulator footage documents the scenes shown. Hardware testing is a separate step.</p>
     </details>
