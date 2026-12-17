@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Engrenagens do Passado · Gameplay and campaign progress</title>
-  <meta name="description" content="Watch the latest console gameplay and follow the Combat route from the prison cell to the jammed door.">
+  <meta name="description" content="Watch the latest console gameplay and follow the Combat route from the prison cell through the jammed door.">
   <meta name="theme-color" content="#141217">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Helen of Code">
@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="oficina.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="roda.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=coverage1">
-  <script src="guia.js?v=coverage1" defer></script>
+  <link rel="stylesheet" href="style.css?v=passage1">
+  <script src="guia.js?v=passage1" defer></script>
 </head>
 <body id="topo">
   <a class="atalho" href="#progress">Skip to campaign progress</a>
@@ -306,11 +306,14 @@
           <li id="hall"><time datetime="PT123S">02:03</time>
             <div><h3>Prison hall</h3><p>The camera tilts up to the skylight and back to Marcus.</p></div>
           </li>
-          <li id="door" aria-current="step"><time datetime="PT162S">02:42</time>
-            <div><h3>Jammed door</h3><p>Marcus kicks the door open at the end of the replay.</p></div>
+          <li id="door"><time datetime="PT162S">02:42</time>
+            <div><h3>Jammed door</h3><p>Marcus kicks the door open after 2,064 inputs.</p></div>
+          </li>
+          <li id="passage" aria-current="step"><time datetime="PT167S">02:47</time>
+            <div><h3>Through the doorway</h3><p>Marcus crosses the threshold and turns right.</p></div>
           </li>
         </ol>
-        <p class="legenda">Combat route · 2,064 inputs · Approximate PC times.</p>
+        <p class="legenda">Combat route · 148 more inputs after the kick · Approximate PC times.</p>
         <aside id="standings" aria-labelledby="ranking" hidden>
           <h2 id="ranking">Standings</h2>
           <p>Verified steps vs. leader</p>
@@ -319,11 +322,20 @@
       </section>
       <section id="specs" aria-labelledby="tested">
         <div class="chamada"><h2 id="tested">Platform tests</h2></div>
-        <article id="ps1" data-reached="door" data-template="template-ps1" data-clip="media/ps1.mp4" data-rotation="media/ps1-cell.mp4 media/ps1-choice.mp4">
+        <article id="ps1" data-reached="passage" data-template="template-ps1" data-clip="media/ps1.mp4?v=20261217044139" data-rotation="media/ps1-cell.mp4?v=20261217044139 media/ps1-choice.mp4?v=20261217044139">
           <h3 data-tab="PS1"><img class="mark ps1" src="logos/ps1.svg" alt="">PlayStation</h3>
           <p>Tested in <b>DuckStation</b> · 2 MiB RAM · 320 × 240</p>
           <p>Studio movies use MDEC BS v2 video and SPU ADPCM audio.</p>
-          <p class="build">Built <time datetime="2026-12-17T01:26:24Z">Dec 17, 2026 · 01:26 UTC</time></p>
+          <p class="build">Built <time datetime="2026-12-17T04:38:09Z">Dec 17, 2026 · 04:38 UTC</time></p>
+          <p class="boot"><b>Standalone boot</b> · Movement and camera control in the cell.</p>
+          <details class="proofs passage">
+            <summary>5 verified extended replays</summary>
+            <p><time datetime="2026-12-17T04:41:39Z">Dec 17, 2026 · 04:41:39 UTC</time> Through the doorway · 2,212 inputs</p>
+            <p><time datetime="2026-12-17T04:23:41Z">Dec 17, 2026 · 04:23:41 UTC</time> Through the doorway · 2,212 inputs</p>
+            <p><time datetime="2026-12-17T04:16:00Z">Dec 17, 2026 · 04:16:00 UTC</time> Through the doorway · 2,212 inputs</p>
+            <p><time datetime="2026-12-17T03:57:27Z">Dec 17, 2026 · 03:57:27 UTC</time> Through the doorway · 2,212 inputs</p>
+            <p><time datetime="2026-12-17T03:35:06Z">Dec 17, 2026 · 03:35:06 UTC</time> Through the doorway · 2,212 inputs</p>
+          </details>
           <details class="proofs">
             <summary>8 verified replays</summary>
             <p><time datetime="2026-12-17T03:28:21Z">Dec 17, 2026 · 03:28:21 UTC</time> Jammed door · 2,064 inputs</p>
@@ -336,27 +348,35 @@
             <p><time datetime="2026-12-16T22:52:00Z">Dec 16, 2026 · 22:52:00 UTC</time> Jammed door · 2,064 inputs</p>
           </details>
         </article>
-        <article id="ps2" data-reached="door" data-template="template-ps1" data-clip="media/ps2.mp4" data-rotation="media/ps2-cell.mp4 media/ps2-choice.mp4">
+        <article id="ps2" data-reached="door" data-template="template-ps1" data-clip="media/ps2.mp4?v=20261217023741" data-rotation="media/ps2-cell.mp4?v=20261217023741 media/ps2-choice.mp4?v=20261217023741">
           <h3 data-tab="PS2"><img class="mark ps2" src="logos/ps2.svg" alt="">PlayStation 2</h3>
           <p>Tested in <b>PCSX2</b> · 32 MiB RAM · 320 × 240</p>
           <p>Studio movies use GS16 video and PCM16 audio.</p>
-          <p class="build">Built <time datetime="2026-12-17T01:07:09Z">Dec 17, 2026 · 01:07 UTC</time></p>
+          <p class="build">Built <time datetime="2026-12-17T02:21:36Z">Dec 17, 2026 · 02:21 UTC</time></p>
+          <p class="boot"><b>Standalone boot</b> · Start opened the main menu.</p>
           <details class="proofs">
             <summary>2 verified replays</summary>
             <p><time datetime="2026-12-17T02:37:41Z">Dec 17, 2026 · 02:37:41 UTC</time> Jammed door · 2,064 inputs</p>
             <p><time datetime="2026-12-17T01:13:51Z">Dec 17, 2026 · 01:13:51 UTC</time> Jammed door · 2,064 inputs</p>
           </details>
         </article>
-        <article id="ps3" data-template="template-ps1">
+        <article id="ps3" data-reached="door" data-template="template-ps1" data-clip="media/ps3.mp4?v=20261217035322" data-rotation="media/ps3-cell.mp4?v=20261217035322 media/ps3-choice.mp4?v=20261217035322">
           <h3 data-tab="PS3"><img class="mark ps3" src="logos/ps3.svg" alt="">PlayStation 3</h3>
-          <p>No campaign test results available yet.</p>
-          <p class="build">Build date unavailable</p>
+          <p>Tested in <b>RPCS3</b> · 256 MiB RAM · 256 MiB video RAM</p>
+          <p>The campaign replay reached the door in 2,064 inputs.</p>
+          <p class="build">Built <time datetime="2026-12-17T03:26:16Z">Dec 17, 2026 · 03:26 UTC</time></p>
+          <p class="boot"><b>Standalone boot</b> · Start opened the main menu.</p>
+          <details class="proofs">
+            <summary>1 verified replay</summary>
+            <p><time datetime="2026-12-17T03:53:22Z">Dec 17, 2026 · 03:53:22 UTC</time> Jammed door · 2,064 inputs</p>
+          </details>
         </article>
-        <article id="psp" data-reached="door" data-template="template-ps1" data-clip="media/psp.mp4" data-rotation="media/psp-cell.mp4 media/psp-choice.mp4">
+        <article id="psp" data-reached="door" data-template="template-ps1" data-clip="media/psp.mp4?v=20261217022324" data-rotation="media/psp-cell.mp4?v=20261217022324 media/psp-choice.mp4?v=20261217022324">
           <h3><img class="mark psp" src="logos/psp.svg" alt="">PSP</h3>
           <p>Tested in <b>PPSSPP</b> · 32 MiB RAM · 480 × 272 widescreen</p>
           <p>The camera shows more of the sides of the prison hall.</p>
-          <p class="build">Built <time datetime="2026-12-17T00:56:02Z">Dec 17, 2026 · 00:56 UTC</time></p>
+          <p class="build">Built by <time datetime="2026-12-17T02:22:58Z">Dec 17, 2026 · 02:22 UTC</time></p>
+          <p class="boot"><b>Standalone boot</b> · Start opened the menu with Campaign highlighted.</p>
           <details class="proofs">
             <summary>4 verified replays</summary>
             <p><time datetime="2026-12-17T02:23:24Z">Dec 17, 2026 · 02:23:24 UTC</time> Jammed door · 2,064 inputs</p>
@@ -370,11 +390,12 @@
           <p>No campaign test results available yet.</p>
           <p class="build">Build date unavailable</p>
         </article>
-        <article id="dc" data-reached="door" data-template="template-ps1" data-clip="media/dc.mp4" data-rotation="media/dc-cell.mp4 media/dc-choice.mp4">
+        <article id="dc" data-reached="door" data-template="template-ps1" data-clip="media/dc.mp4?v=20261217024100" data-rotation="media/dc-cell.mp4?v=20261217024100 media/dc-choice.mp4?v=20261217024100">
           <h3><img class="mark dc" src="logos/dc.svg" alt="">Dreamcast</h3>
           <p>Tested in <b>Flycast</b> · 16 MiB RAM · 8 MiB video RAM</p>
           <p>The sound processor has 2 MiB of its own memory.</p>
-          <p class="build">Built by <time datetime="2026-12-17T01:22:00Z">Dec 17, 2026 · 01:22 UTC</time></p>
+          <p class="build">Built by <time datetime="2026-12-17T02:38:18Z">Dec 17, 2026 · 02:38 UTC</time></p>
+          <p class="boot"><b>Standalone boot</b> · Start opened the main menu.</p>
           <details class="proofs">
             <summary>6 verified replays</summary>
             <p><time datetime="2026-12-17T02:41:00Z">Dec 17, 2026 · 02:41:00 UTC</time> Jammed door · 2,064 inputs</p>
@@ -385,11 +406,12 @@
             <p><time datetime="2026-12-16T23:09:59Z">Dec 16, 2026 · 23:09:59 UTC</time> Jammed door · 2,064 inputs</p>
           </details>
         </article>
-        <article id="xbox" data-reached="door" data-template="template-ps1" data-clip="media/xbox.mp4" data-rotation="media/xbox-cell.mp4 media/xbox-choice.mp4">
+        <article id="xbox" data-reached="door" data-template="template-ps1" data-clip="media/xbox.mp4?v=20261217022926" data-rotation="media/xbox-cell.mp4?v=20261217022926 media/xbox-choice.mp4?v=20261217022926">
           <h3><img class="mark xbox" src="logos/xbox.svg" alt="">Xbox</h3>
           <p>Tested in <b>xemu</b> · 64 MiB RAM</p>
           <p>Studio movies use GS16 video and PCM16 audio.</p>
-          <p class="build">Built <time datetime="2026-12-17T01:14:39Z">Dec 17, 2026 · 01:14 UTC</time></p>
+          <p class="build">Built by <time datetime="2026-12-17T02:26:50Z">Dec 17, 2026 · 02:26 UTC</time></p>
+          <p class="boot"><b>Standalone boot</b> · A opened Campaign and B returned to the menu.</p>
           <details class="proofs">
             <summary>2 verified replays</summary>
             <p><time datetime="2026-12-17T02:29:26Z">Dec 17, 2026 · 02:29:26 UTC</time> Jammed door · 2,064 inputs</p>
@@ -401,11 +423,11 @@
           <p>No campaign test results available yet.</p>
           <p class="build">Build date unavailable</p>
         </article>
-        <article id="windows" data-hardware="door" data-reached="door" data-template="template-ps1">
+        <article id="windows" data-hardware="door" data-reached="door" data-template="template-ps1" data-clip="media/windows.mp4?v=20261217024405" data-rotation="media/windows-cell.mp4?v=20261217024405 media/windows-choice.mp4?v=20261217024405">
           <h3><img class="mark windows" src="logos/windows.svg" alt="">Windows</h3>
           <p>Tested on Windows · <b>DirectX 11 (DX11)</b></p>
           <p>The native PC replay reached the jammed door.</p>
-          <p class="build">Built <time datetime="2026-12-17T01:40:27Z">Dec 17, 2026 · 01:40 UTC</time></p>
+          <p class="build">Built by <time datetime="2026-12-17T02:40:46Z">Dec 17, 2026 · 02:40 UTC</time></p>
           <details class="proofs">
             <summary>1 verified replay</summary>
             <p><time datetime="2026-12-17T02:44:05Z">Dec 17, 2026 · 02:44:05 UTC</time> Jammed door · 2,064 inputs</p>
@@ -416,11 +438,17 @@
           <p>No campaign test results available yet.</p>
           <p class="build">Build date unavailable</p>
         </article>
-        <article id="n64" data-reached="door" data-template="template-ps1" data-clip="media/n64.mp4" data-rotation="media/n64-cell.mp4 media/n64-choice.mp4">
+        <article id="n64" data-reached="passage" data-template="template-ps1" data-clip="media/n64.mp4?v=20261217035830" data-rotation="media/n64-cell.mp4?v=20261217035830 media/n64-choice.mp4?v=20261217035830">
           <h3 data-tab="N64"><img class="mark n64" src="logos/n64.svg" alt="">Nintendo 64</h3>
           <p>Tested in <b>Gopher64</b> · 4 MiB RAM · 320 × 240</p>
           <p>Studio movies use MPEG-1 video and big-endian PCM16 audio.</p>
-          <p class="build">Built by <time datetime="2026-12-17T01:28:10Z">Dec 17, 2026 · 01:28 UTC</time></p>
+          <p class="build">Built <time datetime="2026-12-17T03:54:55Z">Dec 17, 2026 · 03:54 UTC</time></p>
+          <p class="boot"><b>Standalone boot</b> · The difficulty selection led into the full opening.</p>
+          <details class="proofs passage">
+            <summary>2 verified extended replays</summary>
+            <p><time datetime="2026-12-17T03:58:30Z">Dec 17, 2026 · 03:58:30 UTC</time> Through the doorway · 2,212 inputs</p>
+            <p><time datetime="2026-12-17T03:35:33Z">Dec 17, 2026 · 03:35:33 UTC</time> Through the doorway · 2,212 inputs</p>
+          </details>
           <details class="proofs">
             <summary>7 verified replays</summary>
             <p><time datetime="2026-12-17T03:30:52Z">Dec 17, 2026 · 03:30:52 UTC</time> Jammed door · 2,064 inputs</p>
@@ -432,11 +460,12 @@
             <p><time datetime="2026-12-16T23:50:04Z">Dec 16, 2026 · 23:50:04 UTC</time> Jammed door · 2,064 inputs</p>
           </details>
         </article>
-        <article id="gc" data-reached="door" data-template="template-ps1" data-clip="media/gc.mp4" data-rotation="media/gc-cell.mp4 media/gc-choice.mp4">
+        <article id="gc" data-reached="door" data-template="template-ps1" data-clip="media/gc.mp4?v=20261217023721" data-rotation="media/gc-cell.mp4?v=20261217023721 media/gc-choice.mp4?v=20261217023721">
           <h3><img class="mark gc" src="logos/gc.svg" alt="">GameCube</h3>
           <p>Tested in <b>Dolphin</b> · 24 MiB main RAM · 16 MiB auxiliary RAM</p>
           <p>Studio movies use GX56 video and PCM audio.</p>
-          <p class="build">Built by <time datetime="2026-12-17T00:23:50Z">Dec 17, 2026 · 00:23 UTC</time></p>
+          <p class="build">Built by <time datetime="2026-12-17T02:34:39Z">Dec 17, 2026 · 02:34 UTC</time></p>
+          <p class="boot"><b>Standalone boot</b> · The game registered A and X after the opening.</p>
           <details class="proofs">
             <summary>4 verified replays</summary>
             <p><time datetime="2026-12-17T02:37:21Z">Dec 17, 2026 · 02:37:21 UTC</time> Jammed door · 2,064 inputs</p>
@@ -445,11 +474,12 @@
             <p><time datetime="2026-12-16T23:11:11Z">Dec 16, 2026 · 23:11:11 UTC</time> Jammed door · 2,064 inputs</p>
           </details>
         </article>
-        <article id="ds" data-reached="door" data-template="template-ps1" data-clip="media/ds.mp4" data-rotation="media/ds-cell.mp4 media/ds-choice.mp4">
+        <article id="ds" data-reached="door" data-template="template-ps1" data-clip="media/ds.mp4?v=20261217025010" data-rotation="media/ds-cell.mp4?v=20261217025010 media/ds-choice.mp4?v=20261217025010">
           <h3 data-tab="DS"><img class="mark ds" src="logos/ds.svg" alt="">Nintendo DS</h3>
           <p>Tested in <b>melonDS</b> · 4 MiB RAM · Two 256 × 192 screens</p>
           <p>Gameplay is on the top screen and subtitles are on the bottom.</p>
-          <p class="build">Built by <time datetime="2026-12-17T01:01:24Z">Dec 17, 2026 · 01:01 UTC</time></p>
+          <p class="build">Built by <time datetime="2026-12-17T02:44:36Z">Dec 17, 2026 · 02:44 UTC</time></p>
+          <p class="boot"><b>Standalone boot</b> · Start opened the menu across both screens.</p>
           <details class="proofs">
             <summary>4 verified replays</summary>
             <p><time datetime="2026-12-17T02:50:10Z">Dec 17, 2026 · 02:50:10 UTC</time> Jammed door · 2,064 inputs</p>
@@ -513,9 +543,9 @@
   <footer class="folha">
     <details>
       <summary>How we test the campaign</summary>
-      <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. Replay history lists recording times in UTC. The build date belongs to the featured version. The highlights show the last 30 seconds of each run. The tested section runs from the prison opening through the door kick.</p>
+      <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. Replay history lists recording times in UTC. The highlights show the last 30 seconds of the featured replay. Stream view rotates three silent excerpts per platform. The first 2,064 inputs end at the door. Extended replays continue for another 148 inputs.</p>
       <p>Standings compare verified campaign checkpoints. The leader sets the 100% mark. Progress counts all verified steps. Real HW counts only steps verified on the target hardware, including native Windows runs. A zero means no steps have been verified in that category. “Built by” gives the latest possible build time based on the test log.</p>
-      <p>We test the Training choice and firing separately. Emulator footage documents the scenes shown. Hardware testing is a separate step.</p>
+      <p>Standalone boot tests use separate builds and external controller input in emulators. They do not count toward campaign progress. We test the Training choice and firing separately. Emulator footage documents the scenes shown. Hardware testing is a separate step.</p>
     </details>
     <a id="broadcast" href="?stream" hidden>Stream view</a>
     <a href="#topo">Back to top <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 6-6 6 6M8 2v13"/></svg></a>

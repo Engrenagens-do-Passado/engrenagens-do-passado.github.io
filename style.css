@@ -543,13 +543,14 @@ html.stream {
 .broadcast #specs { border-top: 2px solid var(--fio); padding-top: .38rem; margin-top: .4rem; }
 .broadcast .intro, .broadcast #measurement { display: none; }
 .broadcast ol { padding-top: .48rem; }
-.broadcast li { padding-bottom: .54rem; }
+.broadcast li { padding-bottom: .24rem; }
 .broadcast li h3 { font-size: 1.32rem; line-height: 1.16; }
 .broadcast li p, .broadcast article p { line-height: 1.32; }
 .broadcast .screen { aspect-ratio: auto; height: 26.25rem; }
 .broadcast .transport { height: 2.6rem; }
 .broadcast .transport button { height: 2.4rem; }
 .broadcast #specs p { font-size: .98rem; }
+.broadcast #specs article:has(.boot) > p:nth-of-type(2) { display: none; }
 .broadcast .legenda { border: 0; padding: 0; font-size: .875rem; }
 @media (max-width: 56rem) {
   .stream .mecanismo { opacity: .5; }

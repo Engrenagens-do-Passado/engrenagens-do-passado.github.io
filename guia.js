@@ -13,7 +13,7 @@ const guide = {
     const title = panel.querySelector('h3');
     return {
       panel, reached: panel.dataset.reached, hardware: panel.dataset.hardware,
-      build: panel.querySelector('.build'), lastTest: panel.querySelector('.proofs time')?.dateTime,
+      build: panel.querySelector('.build'), lastTest: latestTest(panel),
       mark: title.querySelector('img'), name: title.textContent,
       label: title.dataset.tab || title.textContent,
       template: panel.dataset.template, clip: panel.dataset.clip,
@@ -54,9 +54,15 @@ let view = 'clip';
 let current;
 let advancing = stream || !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+function latestTest(panel) {
+  return [...panel.querySelectorAll('.proofs time')].map(time => time.dateTime)
+    .filter(date => Number.isFinite(Date.parse(date))).sort().at(-1);
+}
+
 // Sort by verified checkpoint only. A missing video does not affect placement.
 function renderStandings() {
   const board = byId('standings');
+  board.querySelectorAll('.standing').forEach(row => row.remove());
   const count = id => guide.checkpoints.findIndex(step => step.id === id) + 1;
   const scores = platforms.map(item => ({
     item, steps: count(item.reached), physical: count(item.hardware)
@@ -77,10 +83,18 @@ function renderStandings() {
     row.title = steps ? guide.checkpoints[steps - 1].querySelector('h3').textContent : 'No verified checkpoints yet';
     row.append(name, percent(steps, 'Progress'), percent(physical, 'Real hardware'));
     row.classList.toggle('no-result', steps === 0);
+    if (current === item) row.setAttribute('aria-current', 'true');
     board.append(row);
     item.row = row;
   }
   board.hidden = false;
+}
+
+function showCheckpoint(item) {
+  for (const step of guide.checkpoints) {
+    if (step.id === item.reached) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  }
 }
 
 function updateBuild() {
@@ -130,14 +144,42 @@ function updateCoverage(page) {
 // Keep the encoder on the current clip when the public replay history changes.
 async function refreshProofs() {
   try {
-    const response = await fetch('index.html', {cache: 'no-cache', signal: AbortSignal.timeout(15000)});
+    const response = await fetch('index.html?minute=' + Math.floor(Date.now() / 60000), {cache: 'no-cache', signal: AbortSignal.timeout(15000)});
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    let standingsChanged = false;
     for (const item of platforms) {
-      const date = page.getElementById(item.panel.id)?.querySelector('.proofs time')?.dateTime;
-      if (date && Number.isFinite(Date.parse(date)) && (!item.lastTest || date > item.lastTest)) item.lastTest = date;
+      const panel = page.getElementById(item.panel.id);
+      if (!panel) continue;
+      const date = latestTest(panel);
+      if (!date || (item.lastTest && date < item.lastTest)) continue;
+      item.lastTest = date;
+      const { reached, hardware, clip, rotation } = panel.dataset;
+      if (reached !== item.reached && guide.checkpoints.some(step => step.id === reached)) {
+        item.reached = reached;
+        standingsChanged = true;
+      }
+      if (hardware !== item.hardware && guide.checkpoints.some(step => step.id === hardware)) {
+        item.hardware = hardware;
+        standingsChanged = true;
+      }
+      // Adopt only local, versioned excerpts. The active video finishes its turn.
+      if (!clip || clip === item.clip) continue;
+      const sources = [clip, ...(rotation?.split(' ') || [])];
+      const names = ['', '-cell', '-choice'];
+      if (sources.length !== names.length || !sources.every((src, i) =>
+        src.split('?')[0] === 'media/' + item.panel.id + names[i] + '.mp4' && /\?v=\d{14}$/.test(src))) continue;
+      item.clip = clip;
+      item.alternates = sources.slice(1);
+      if (!turns.has(item)) turns.set(item, 0);
+      item.tab.classList.remove('no-footage');
+      item.tab.removeAttribute('aria-description');
+      const build = panel.querySelector('.build');
+      if (build) item.build = build;
     }
+    if (standingsChanged) renderStandings();
     updateCoverage(page);
+    showCheckpoint(current);
     showLastProof(current);
   } catch (error) {
     console.warn('Replay history unavailable. Keeping the previous results.', error);
@@ -229,7 +271,9 @@ function showChapter(item) {
   heading.textContent = title;
   const description = menu
     ? 'Campaign → Single Player → New Game → Difficulty'
-    : 'The Combat route follows Marcus from his cell to the jammed door in 2,064 inputs.';
+    : item.reached === 'passage'
+      ? 'The Combat route takes Marcus through the doorway in 2,212 inputs.'
+      : 'The Combat route follows Marcus from his cell to the jammed door in 2,064 inputs.';
   note.replaceChildren(heading, item.reached ? description : 'No verified run for this platform yet.');
   if (item.reached) {
     const status = document.createElement('p');
@@ -283,6 +327,7 @@ function select(item) {
     else platform.row.removeAttribute('aria-current');
   }
   updateBuild();
+  showCheckpoint(item);
   if (stream) showLastProof(item);
   for (const [id, template] of guide.templates) template.hidden = id !== item.template;
   const profile = byId('profile');
