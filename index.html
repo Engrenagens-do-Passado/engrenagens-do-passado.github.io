@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engrenagens do Passado · Gameplay and campaign progress</title>
+  <meta name="description" content="Watch the latest console gameplay and follow the Combat route from the prison cell to the jammed door.">
+  <meta name="theme-color" content="#1b2025">
+  <link rel="preload" href="oficina.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="roda.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="guia.js" defer></script>
+</head>
+<body id="topo">
+  <a class="atalho" href="#progress">Skip to campaign progress</a>
+  <header>
+    <div class="folha capa">
+      <h1 lang="pt-BR">Engrenagens <span>do Passado</span></h1>
+      <div class="host" aria-hidden="true">
+        <svg viewBox="0 0 250 110" fill="#ffabc9">
+          <path d="M26 47C5 34 6 23 15 22q7-1 10 7c7-15 23-3 12 9Z" transform="rotate(-16 26 33)"/>
+          <path d="M193 22c-1-17 15-16 15-6 11-8 19 7 0 14l-8 3Z" transform="rotate(14 201 22)"/>
+          <g fill="#fff1ce">
+            <path id="twinkle" d="M61 12Q62 27 72 28Q62 29 61 44Q60 29 50 28Q60 27 61 12"/>
+            <use href="#twinkle" transform="translate(183 38) scale(.65)"/>
+            <use href="#twinkle" transform="translate(4 43) scale(.55)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="credit">
+        <p>A <strong>Gears of War</strong> demake <span>built with <strong>Helengine.</strong></span></p>
+        <img src="logos/helengine.png" alt="" width="80" height="80">
+      </div>
+      <svg class="mecanismo" viewBox="0 0 404 174" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="reticula" width="4" height="4" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r=".88" fill="#e4ece6" opacity=".65" />
+          </pattern>
+          <pattern id="trama" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+            <path d="M1 0v5" stroke="#ff5949" stroke-width="1.5"/>
+          </pattern>
+          <g id="coroa">
+            <path d="M-13-111 -10-137H10L13-111" id="dente"/>
+            <use href="#dente" transform="rotate(20)"/>
+            <use href="#dente" transform="rotate(40)"/>
+            <use href="#dente" transform="rotate(60)"/>
+            <use href="#dente" transform="rotate(80)"/>
+            <use href="#dente" transform="rotate(100)"/>
+            <use href="#dente" transform="rotate(120)"/>
+            <use href="#dente" transform="rotate(140)"/>
+            <use href="#dente" transform="rotate(160)"/>
+            <use href="#dente" transform="rotate(180)"/>
+            <use href="#dente" transform="rotate(200)"/>
+            <use href="#dente" transform="rotate(220)"/>
+            <use href="#dente" transform="rotate(240)"/>
+            <use href="#dente" transform="rotate(260)"/>
+            <use href="#dente" transform="rotate(280)"/>
+            <use href="#dente" transform="rotate(300)"/>
+            <use href="#dente" transform="rotate(320)"/>
+            <use href="#dente" transform="rotate(340)"/>
+            <circle r="113" />
+          </g>
+          <g id="roda">
+            <use href="#coroa" />
+            <g fill="#1b2025">
+              <circle r="33" />
+              <circle cx="71" cy="0" r="21" />
+              <circle cx="35.5" cy="61.49" r="21" />
+              <circle cx="-35.5" cy="61.49" r="21" />
+              <circle cx="-71" cy="0" r="21" />
+              <circle cx="-35.5" cy="-61.49" r="21" />
+              <circle cx="35.5" cy="-61.49" r="21" />
+            </g>
+            <g fill="none" stroke="#1b2025">
+              <circle r="100" stroke-width="2" />
+              <circle r="43" stroke-width="4" />
+            </g>
+          </g>
+          <g id="eixo" stroke="#f1efe6">
+            <path d="M-10 0h20M0-10v20"/>
+            <circle r="18"/>
+          </g>
+        </defs>
+        <circle fill="url(#reticula)" opacity=".6" r="101" cx="296" cy="20"/>
+        <path d="M57 166 144 44h177M48 166 140 37h221M257 8h71l47 90h34" stroke="#596467"/>
+        <g transform="translate(315 15) rotate(-14) scale(.75)">
+          <use href="#roda" fill="#ebeae0" />
+          <use href="#eixo"/>
+        </g>
+        <g transform="translate(134 150) rotate(-7)">
+          <use href="#roda" fill="#ff5949" />
+          <use href="#eixo"/>
+        </g>
+        <g transform="translate(325 188) rotate(27) scale(.55)">
+          <use href="#roda" fill="url(#trama)" />
+        </g>
+      </svg>
+    </div>
+  </header>
+  <main class="folha">
+    <nav id="platforms" aria-label="Platforms" hidden></nav>
+    <div class="page">
+      <section id="reel" aria-label="Latest gameplay" hidden>
+        <div class="chamada">
+          <h2 id="console"></h2>
+          <a id="profile" href="#template-ps1">Template PS1</a>
+        </div>
+        <div class="screen">
+          <video muted playsinline preload="auto" aria-label="Gameplay replay"></video>
+          <video muted playsinline preload="auto" hidden aria-hidden="true"></video>
+          <p id="notice" role="status" hidden></p>
+        </div>
+        <div class="transport">
+          <progress max="30" value="0" aria-label="Platform progress"></progress>
+          <button id="prev" aria-label="Previous platform"><svg viewBox="0 0 24 24"><path d="M4 5h3v14H4zM20 5v14L8 12z"/></svg></button>
+          <button id="play" aria-label="Play sequence"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
+          <button id="next" aria-label="Next platform"><svg viewBox="0 0 24 24"><path d="M17 5h3v14h-3zM4 5v14l12-7z"/></svg></button>
+          <span id="clock">0:00 / 0:30</span>
+          <span id="queue"></span>
+        </div>
+      </section>
+      <section id="features" aria-labelledby="features-title">
+        <div class="chamada">
+          <h2 id="features-title">Features</h2>
+          <button aria-controls="indice" hidden>Expand all</button>
+        </div>
+        <div id="indice">
+          <h3>Implemented</h3>
+          <details open>
+            <summary>Movement and camera</summary>
+            <p>Marcus leans forward as he runs. The player can turn the camera independently or follow an event, like the action above the skylight.</p>
+          </details>
+          <details>
+            <summary>Aiming and firing</summary>
+            <p>Aiming brings the camera over Marcus’s shoulder and shows the reticle and ammo count. Firing uses a separate input.</p>
+          </details>
+          <details>
+            <summary>Menus and settings</summary>
+            <p>The menu includes difficulty, music and effects volume, brightness and camera sensitivity.</p>
+          </details>
+          <details>
+            <summary>Loading the prison on PS1</summary>
+            <p>Once the player picks a difficulty, the game frees the menu from memory. A progress bar tracks the prison data as it loads from the CD.</p>
+          </details>
+          <details>
+            <summary>Character animation</summary>
+            <p>Marcus and Dom have separate skeletons and animations. The opening plays in real time.</p>
+          </details>
+          <details>
+            <summary>Dialogue and subtitles</summary>
+            <p>The opening and Dom’s conversation with Marcus have Portuguese subtitles.</p>
+          </details>
+          <details>
+            <summary>Objectives and interaction</summary>
+            <p>The player can check the current objective. An interaction prompt appears near the jammed door.</p>
+          </details>
+          <h3>In development</h3>
+          <details><summary>Object physics</summary><p>We’re restoring object placement in the prison and fitting collision data into each console’s memory.</p></details>
+          <details><summary>Skylight and helicopter</summary><p>We’re matching the helicopter’s flight and the falling glass to the original scene.</p></details>
+          <details><summary>Damage indicator</summary><p>We’re tuning how the red gear changes intensity as Marcus takes damage.</p></details>
+        </div>
+      </section>
+    </div>
+    <div class="page">
+      <section id="progress" aria-labelledby="route">
+        <div class="chamada">
+          <h2 id="route">Campaign progress</h2>
+          <strong>Act I · Ashes</strong>
+        </div>
+        <p class="intro">We replay <strong>2,064 inputs</strong> along the Combat route to the jammed door.</p>
+        <ol>
+          <li id="menu"><time datetime="PT0S">00:00</time>
+            <div><h3>New campaign</h3><p>After the studio logos, the player picks a difficulty.</p></div>
+          </li>
+          <li id="opening"><time datetime="PT38S">00:38</time>
+            <div><h3>Prison break</h3><p>Dom orders Jack, the robot, to open Marcus’s cell.</p></div>
+          </li>
+          <li id="cell"><time datetime="PT95S">01:35</time>
+            <div><h3>Leaving the cell</h3><p>The player takes control of Marcus and walks over to Dom.</p></div>
+          </li>
+          <li id="choice"><time datetime="PT113S">01:53</time>
+            <div><h3>Combat or Training?</h3><p>Dom offers two routes. Marcus chooses Combat.</p></div>
+          </li>
+          <li id="hall"><time datetime="PT123S">02:03</time>
+            <div><h3>Prison hall</h3><p>The camera pans up to the skylight, then back to Marcus.</p></div>
+          </li>
+          <li id="door" aria-current="step"><time datetime="PT162S">02:42</time>
+            <div><h3>Jammed door</h3><p>The replay ends as Marcus tries to open the door.</p></div>
+          </li>
+        </ol>
+        <p class="legenda">Approximate times from the original PC run.</p>
+      </section>
+      <section id="specs" aria-labelledby="tested">
+        <div class="chamada"><h2 id="tested">Platform tests</h2></div>
+        <article id="ps1" data-template="template-ps1" data-clip="media/ps1.mp4">
+          <h3 data-tab="PS1"><img class="mark ps1" src="logos/ps1.svg" alt="">PlayStation</h3>
+          <p>Tested in <b>DuckStation</b> · 2 MiB RAM · 320 × 240</p>
+          <p>Studio movies use MDEC BS v2 video and SPU ADPCM audio.</p>
+        </article>
+        <article id="ps2" data-template="template-ps1" data-clip="media/ps2.mp4">
+          <h3 data-tab="PS2"><img class="mark ps2" src="logos/ps2.svg" alt="">PlayStation 2</h3>
+          <p>Tested in <b>PCSX2</b> · 32 MiB RAM · 320 × 240</p>
+          <p>Studio movies use GS16 video and PCM16 audio.</p>
+        </article>
+        <article id="ps3" data-template="template-ps1">
+          <h3 data-tab="PS3"><img class="mark ps3" src="logos/ps3.svg" alt="">PlayStation 3</h3>
+          <p>No campaign test results available yet.</p>
+        </article>
+        <article id="psp" data-template="template-ps1" data-clip="media/psp.mp4">
+          <h3><img class="mark psp" src="logos/psp.svg" alt="">PSP</h3>
+          <p>Tested in <b>PPSSPP</b> · 32 MiB RAM · 480 × 272 widescreen</p>
+          <p>The camera shows more of the sides of the prison hall.</p>
+        </article>
+        <article id="psvita" data-template="template-ps1">
+          <h3 data-tab="PS Vita"><img class="mark psvita" src="logos/psvita.png" alt="">PlayStation Vita</h3>
+          <p>No campaign test results available yet.</p>
+        </article>
+        <article id="dc" data-template="template-ps1" data-clip="media/dc.mp4">
+          <h3><img class="mark dc" src="logos/dc.svg" alt="">Dreamcast</h3>
+          <p>Tested in <b>Flycast</b> · 16 MiB RAM · 8 MiB video RAM</p>
+          <p>The sound processor has 2 MiB of its own memory.</p>
+        </article>
+        <article id="xbox" data-template="template-ps1" data-clip="media/xbox.mp4">
+          <h3><img class="mark xbox" src="logos/xbox.svg" alt="">Xbox</h3>
+          <p>Tested in <b>xemu</b> · 64 MiB RAM</p>
+          <p>Studio movies use GS16 video and PCM16 audio.</p>
+        </article>
+        <article id="x360" data-template="template-ps1">
+          <h3 data-tab="Xbox 360"><img class="mark x360" src="logos/x360.svg" alt="">Xbox 360</h3>
+          <p>No campaign test results available yet.</p>
+        </article>
+        <article id="windows" data-template="template-ps1">
+          <h3><img class="mark windows" src="logos/windows.svg" alt="">Windows</h3>
+          <p>Native build in development · <b>DirectX 11 (DX11)</b></p>
+          <p>The Windows port is separate from the original PC game used for timing.</p>
+        </article>
+        <article id="linux" data-template="template-ps1">
+          <h3 data-tab="Linux"><img class="mark linux" src="logos/linux.svg" alt="">Linux</h3>
+          <p>No campaign test results available yet.</p>
+        </article>
+        <article id="n64" data-template="template-ps1" data-clip="media/n64.mp4">
+          <h3 data-tab="N64"><img class="mark n64" src="logos/n64.svg" alt="">Nintendo 64</h3>
+          <p>Tested in <b>Gopher64</b> · 4 MiB RAM · 320 × 240</p>
+          <p>Studio movies use MPEG-1 video and big-endian PCM16 audio.</p>
+        </article>
+        <article id="gc" data-template="template-ps1" data-clip="media/gc.mp4">
+          <h3><img class="mark gc" src="logos/gc.svg" alt="">GameCube</h3>
+          <p>Tested in <b>Dolphin</b> · 24 MiB main RAM · 16 MiB auxiliary RAM</p>
+          <p>Studio movies use GX56 video and PCM audio.</p>
+        </article>
+        <article id="ds" data-template="template-ps1" data-clip="media/ds.mp4">
+          <h3 data-tab="DS"><img class="mark ds" src="logos/ds.svg" alt="">Nintendo DS</h3>
+          <p>Tested in <b>melonDS</b> · 4 MiB RAM · Two 256 × 192 screens</p>
+          <p>Gameplay runs on the upper screen. Subtitles appear on the lower screen.</p>
+        </article>
+        <article id="n3ds" data-template="template-ps1">
+          <h3 data-tab="3DS"><img class="mark n3ds" src="logos/3ds.svg" alt="">Nintendo 3DS</h3>
+          <p>No campaign test results available yet.</p>
+        </article>
+        <article id="wii" data-template="template-ps1">
+          <h3 data-tab="Wii"><img class="mark wii" src="logos/wii.svg" alt="">Wii</h3>
+          <p>No campaign test results available yet.</p>
+        </article>
+        <article id="wiiu" data-template="template-ps1">
+          <h3 data-tab="Wii U"><img class="mark wiiu" src="logos/wiiu.svg" alt="">Wii U</h3>
+          <p>No campaign test results available yet.</p>
+        </article>
+        <article id="switch" data-template="template-ps1">
+          <h3 data-tab="Switch"><img class="mark switch" src="logos/switch.svg" alt="">Nintendo Switch</h3>
+          <p>No campaign test results available yet.</p>
+        </article>
+        <article id="android" data-template="template-ps1">
+          <h3 data-tab="Android"><img class="mark android" src="logos/android.svg" alt="">Android</h3>
+          <p>No campaign test results available yet.</p>
+        </article>
+        <article id="apple" data-template="template-ps1">
+          <h3 data-tab="Apple (iOS)"><img class="mark apple" src="logos/apple.svg" alt="">Apple (iOS)</h3>
+          <p>No campaign test results available yet.</p>
+        </article>
+        <article id="webgpu" data-template="template-ps1">
+          <h3 data-tab="WebGPU"><img class="mark webgpu" src="logos/webgpu.svg" alt="">WebGPU</h3>
+          <p>No campaign test results available yet.</p>
+        </article>
+      </section>
+      <section id="templates" aria-labelledby="source">
+        <div class="chamada"><h2 id="source">Source assets</h2></div>
+        <article id="template-ps1">
+          <h3>Template PS1</h3>
+          <p>All 20 platforms share the same models, textures and audio. Each build converts these assets for its target hardware.</p>
+          <dl>
+            <dt>Scene complexity</dt><dd>ps1</dd>
+            <dt>Marcus</dt><dd>624 triangles + up to 144 for his weapon</dd>
+            <dt>Dom</dt><dd>384 triangles + 96 for his weapon</dd>
+            <dt>Model textures</dt><dd>Up to 256 px</dd>
+            <dt>Source audio</dt><dd>HELE PCM16 at 22,050 Hz</dd>
+          </dl>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer class="folha">
+    <details>
+      <summary>How we test the campaign</summary>
+      <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. Each console clip shows the last 30 seconds of its run.</p>
+      <p>We test the Training choice and firing separately. Emulator footage documents the scenes shown. Hardware testing is a separate step.</p>
+    </details>
+    <a id="broadcast" href="?stream" hidden>Stream view</a>
+    <a href="#topo">Back to top <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 6-6 6 6M8 2v13"/></svg></a>
+  </footer>
+</body>
+</html>
