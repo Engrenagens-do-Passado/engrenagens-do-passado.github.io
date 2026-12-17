@@ -82,7 +82,11 @@ function renderStandings() {
     const name = document.createElement('span');
     name.append(item.mark.cloneNode(), item.label);
     row.title = steps ? guide.checkpoints[steps - 1].querySelector('h3').textContent : 'No verified checkpoints yet';
-    row.append(name, percent(steps, 'Progress'), percent(physical, 'Real hardware'));
+    const hardwareCell = percent(physical, 'Real hardware');
+    row.append(name, percent(steps, 'Progress'), hardwareCell);
+    item.hardwarePercent = hardwareCell.textContent;
+    const score = item.panel.querySelector('[data-hardware-score]');
+    if (score) score.textContent = item.hardwarePercent + ' (' + physical + ' of ' + leader + ')';
     row.classList.toggle('no-result', steps === 0);
     if (current === item) row.setAttribute('aria-current', 'true');
     board.append(row);
@@ -92,6 +96,7 @@ function renderStandings() {
 }
 
 function showCheckpoint(item) {
+  if (onConsole) byId('profile').textContent = 'Real hardware · ' + item.hardwarePercent;
   for (const step of guide.checkpoints) {
     if (step.id === (onConsole ? item.hardware : item.reached)) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
@@ -156,16 +161,18 @@ async function refreshProofs() {
     for (const item of platforms) {
       const panel = page.getElementById(item.panel.id);
       if (!panel) continue;
+      // A console capture has its own checkpoint, independent of the replay log.
+      const { reached, hardware, clip, rotation, replay } = panel.dataset;
+      const verified = guide.checkpoints.some(step => step.id === hardware) ? hardware : undefined;
+      if (verified !== item.hardware) {
+        item.hardware = verified;
+        standingsChanged = true;
+      }
       const date = latestTest(panel);
       if (!date || (item.lastTest && date < item.lastTest)) continue;
       item.lastTest = date;
-      const { reached, hardware, clip, rotation, replay } = panel.dataset;
       if (reached !== item.reached && guide.checkpoints.some(step => step.id === reached)) {
         item.reached = reached;
-        standingsChanged = true;
-      }
-      if (hardware !== item.hardware && guide.checkpoints.some(step => step.id === hardware)) {
-        item.hardware = hardware;
         standingsChanged = true;
       }
       // Adopt only local, versioned excerpts. The active video finishes its turn.
@@ -188,7 +195,7 @@ async function refreshProofs() {
     if (standingsChanged) renderStandings();
     updateCoverage(page);
     showCheckpoint(current);
-    showLastProof(current);
+    if (stream) showLastProof(current);
   } catch (error) {
     console.warn('Replay history unavailable. Keeping the previous results.', error);
   } finally {
@@ -348,11 +355,11 @@ function select(item) {
     else platform.row.removeAttribute('aria-current');
   }
   updateBuild();
-  showCheckpoint(item);
   if (stream) showLastProof(item);
   for (const [id, template] of guide.templates) template.hidden = id !== item.template;
   const profile = byId('profile');
-  profile.textContent = onConsole ? 'Real hardware' : guide.templates.get(item.template).querySelector('h3').textContent;
+  profile.textContent = guide.templates.get(item.template).querySelector('h3').textContent;
+  showCheckpoint(item);
   profile.href = stream ? '?' : '#' + item.template;
   const name = document.createElement('span');
   name.textContent = item.name;
@@ -451,8 +458,8 @@ platforms.forEach((item, i) => {
   tabs.append(tab);
 });
 tabs.hidden = byId('reel').hidden = byId('broadcast').hidden = false;
+if (location.protocol.startsWith('http')) setTimeout(refreshProofs, 60000);
 if (stream) {
-  setTimeout(refreshProofs, 60000);
   byId('profile').setAttribute('aria-label', 'Return to the full guide');
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') location.search = '';

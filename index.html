@@ -19,7 +19,7 @@
   <link rel="preload" href="oficina.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="roda.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=console1">
-  <script src="guia.js?v=console2" defer></script>
+  <script src="guia.js?v=score1" defer></script>
 </head>
 <body id="topo">
   <a class="atalho" href="#progress">Skip to campaign progress</a>
@@ -444,9 +444,9 @@
         </article>
         <article id="n64" data-hardware="door" data-reached="passage" data-template="template-ps1" data-clip="media/n64.mp4?v=20261217044042" data-replay="media/n64-replay.mp4?v=20261217035830" data-rotation="media/n64-cell.mp4?v=20261217035830 media/n64-choice.mp4?v=20261217035830">
           <h3 data-tab="N64"><img class="mark n64" src="logos/n64.svg" alt="">Nintendo 64</h3>
-          <p class="physical"><b>Real Nintendo 64</b> · 8 MiB RAM</p>
+          <p class="physical"><b>Real Nintendo 64</b> · 8 MiB RAM · <b data-hardware-score>86% (6 of 7)</b></p>
           <p class="recordings">Console capture · <time datetime="2026-12-17T04:40:42Z">Dec 17, 2026 · 04:40 UTC</time></p>
-          <p class="physical">The door opens at 02:40 in the console recording.</p>
+          <p class="physical">Door open at <time datetime="PT160.683S">02:40.683</time>. Crossing unconfirmed.</p>
           <p>Tested in <b>Gopher64</b> · 4 MiB RAM · 320 × 240</p>
           <p>Studio movies use MPEG-1 video and big-endian PCM16 audio.</p>
           <p class="build">Built <time datetime="2026-12-17T03:54:55Z">Dec 17, 2026 · 03:54 UTC</time></p>
@@ -550,7 +550,7 @@
   <footer class="folha">
     <details>
       <summary>How we test the campaign</summary>
-      <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. Replay history lists recording times in UTC. The highlights show the last 30 seconds of the featured replay. Stream view rotates three silent excerpts per platform. Nintendo 64 also shows a separate recording from an 8 MiB console. The Gopher64 replay uses 4 MiB. The first 2,064 inputs end at the door. Extended replays continue for another 148 inputs.</p>
+      <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. Replay history lists recording times in UTC. The highlights show the last 30 seconds of the featured replay. Stream view rotates three silent excerpts per platform. Nintendo 64 also shows a separate recording from an 8 MiB console. The console recording confirms the door opened. Only the 4 MiB Gopher64 replay confirms the next checkpoint on Nintendo 64. The first 2,064 inputs end at the door. Extended replays continue for another 148 inputs.</p>
       <p>Standings compare verified campaign checkpoints. The leader sets the 100% mark. Progress counts all verified steps. Real HW counts only steps verified on the target hardware, including native Windows runs. A zero means no steps have been verified in that category. “Built by” gives the latest possible build time based on the test log.</p>
       <p>Standalone boot tests use separate builds and external controller input in emulators. They do not count toward campaign progress. We test the Training choice and firing separately. Emulator footage documents the scenes shown. Hardware testing is a separate step.</p>
     </details>
