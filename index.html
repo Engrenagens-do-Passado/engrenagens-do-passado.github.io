@@ -1,11 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="stream">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Engrenagens do Passado · Gameplay and campaign progress</title>
   <meta name="description" content="Watch the latest console gameplay and follow the Combat route from the prison cell to the jammed door.">
-  <meta name="theme-color" content="#1b2025">
+  <meta name="theme-color" content="#141217">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Helen of Code">
+  <meta property="og:title" content="Engrenagens do Passado">
+  <meta property="og:description" content="A Gears of War demake built with Helengine. Watch gameplay and compare campaign progress across 20 platforms.">
+  <meta property="og:image" content="https://engrenagens-do-passado.github.io/engrenagens-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Engrenagens do Passado with Helen of Code and the Helengine mascot">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="oficina.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="roda.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -192,6 +202,7 @@
         <p class="legenda">Approximate times from the original PC run.</p>
         <aside id="standings" aria-labelledby="ranking" hidden>
           <h2 id="ranking">Standings</h2>
+          <p>Verified steps vs. leader</p>
         </aside>
       </section>
       <section id="specs" aria-labelledby="tested">
@@ -326,7 +337,7 @@
     <details>
       <summary>How we test the campaign</summary>
       <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. Each console clip shows the last 30 seconds of its run.</p>
-      <p>Rankings use the last verified campaign checkpoint. Platforms that reach the same checkpoint share a rank. “Built by” gives the latest possible build time based on the test log.</p>
+      <p>Standings compare verified campaign checkpoints. The leader sets the 100% mark. A platform at 0% has no verified checkpoints yet. “Built by” gives the latest possible build time based on the test log.</p>
       <p>We test the Training choice and firing separately. Emulator footage documents the scenes shown. Hardware testing is a separate step.</p>
     </details>
     <a id="broadcast" href="?stream" hidden>Stream view</a>

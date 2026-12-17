@@ -49,23 +49,19 @@ let advancing = stream || !matchMedia('(prefers-reduced-motion: reduce)').matche
 // Sort by verified checkpoint only. A missing video does not affect placement.
 function renderStandings() {
   const board = byId('standings');
-  let place = 1;
-  for (const step of [...guide.checkpoints].reverse().concat(null)) {
-    const members = platforms.filter(item => item.reached === step?.id);
-    if (!members.length) continue;
-    const heading = document.createElement('h3');
-    heading.textContent = step
-      ? '#' + place + (members.length > 1 ? ' tie' : '') + ' · ' + step.querySelector('h3').textContent
-      : 'Unranked';
-    board.append(heading);
-    for (const item of members) {
-      const row = document.createElement('span');
-      row.append(item.mark.cloneNode(), item.label);
-      row.classList.toggle('unranked', !step);
-      board.append(row);
-      item.row = row;
-    }
-    place += members.length;
+  const scores = platforms.map(item => ({
+    item, steps: guide.checkpoints.findIndex(step => step.id === item.reached) + 1
+  })).sort((a, b) => b.steps - a.steps);
+  const leader = scores[0].steps;
+  for (const {item, steps} of scores) {
+    const row = document.createElement('span');
+    const percentage = document.createElement('b');
+    percentage.textContent = (leader ? Math.round(100 * steps / leader) : 0) + '%';
+    row.title = steps ? guide.checkpoints[steps - 1].querySelector('h3').textContent : 'No verified checkpoints yet';
+    row.append(item.mark.cloneNode(), item.label, percentage);
+    row.classList.toggle('no-result', steps === 0);
+    board.append(row);
+    item.row = row;
   }
   board.hidden = false;
 }
@@ -245,7 +241,6 @@ platforms.forEach((item, i) => {
 });
 tabs.hidden = byId('reel').hidden = byId('broadcast').hidden = false;
 if (stream) {
-  document.documentElement.classList.add('stream');
   byId('profile').setAttribute('aria-label', 'Return to the full guide');
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') location.search = '';
