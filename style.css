@@ -568,7 +568,7 @@ html.stream {
   .stream .credit { align-self: end; }
   html.stream #platforms button { font-size: .92rem; }
 }
-/* Missing clips still have a selectable, five-second platform screen. */
+/* Platforms without footage remain selectable. */
 @media (forced-colors: none) {
   #platforms .no-footage[aria-selected=false]:not(:hover, :focus-visible) {
     background-color: #deded8;

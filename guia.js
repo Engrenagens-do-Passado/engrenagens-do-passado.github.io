@@ -2,8 +2,9 @@
 
 // The readable HTML is the only data source, including when scripts are off.
 const byId = id => document.getElementById(id);
+const stream = new URLSearchParams(location.search).has('stream');
 const guide = {
-  previewSeconds: 5,
+  previewSeconds: stream ? 2 : 5,
   gameplaySeconds: 30,
   checkpoints: [...document.querySelectorAll('#progress ol li')],
   templates: new Map([...document.querySelectorAll('#templates article')].map(el => [el.id, el])),
@@ -35,7 +36,6 @@ for (const entry of entries) entry.addEventListener('toggle', updateToggle);
 updateToggle();
 toggle.hidden = false;
 
-const stream = new URLSearchParams(location.search).has('stream');
 const tabs = byId('platforms');
 const play = byId('play');
 const notice = byId('notice');
