@@ -10,7 +10,8 @@ const guide = {
   platforms: [...document.querySelectorAll('#specs article')].map(panel => {
     const title = panel.querySelector('h3');
     return {
-      panel, reached: panel.dataset.reached, build: panel.querySelector('.build'),
+      panel, reached: panel.dataset.reached, hardware: panel.dataset.hardware,
+      build: panel.querySelector('.build'),
       mark: title.querySelector('img'), name: title.textContent,
       label: title.dataset.tab || title.textContent,
       template: panel.dataset.template, clip: panel.dataset.clip
@@ -42,23 +43,37 @@ const bar = document.querySelector('progress');
 const platforms = guide.platforms;
 let previewTimer;
 let previewStart;
-let [player, standby] = document.querySelectorAll('video');
+let [player, standby] = document.querySelectorAll('video:not(#chapter)');
+const chapters = byId('chapters');
+const chapter = byId('chapter');
+const note = byId('chapter-note');
+const transport = document.querySelector('.transport');
+let view = 'clip';
 let current;
 let advancing = stream || !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Sort by verified checkpoint only. A missing video does not affect placement.
 function renderStandings() {
   const board = byId('standings');
+  const count = id => guide.checkpoints.findIndex(step => step.id === id) + 1;
   const scores = platforms.map(item => ({
-    item, steps: guide.checkpoints.findIndex(step => step.id === item.reached) + 1
+    item, steps: count(item.reached), physical: count(item.hardware)
   })).sort((a, b) => b.steps - a.steps);
   const leader = scores[0].steps;
-  for (const {item, steps} of scores) {
-    const row = document.createElement('span');
-    const percentage = document.createElement('b');
-    percentage.textContent = (leader ? Math.round(100 * steps / leader) : 0) + '%';
+  function percent(value, label) {
+    const cell = document.createElement('b');
+    cell.textContent = (leader ? Math.round(100 * value / leader) : 0) + '%';
+    cell.classList.toggle('verified', value > 0);
+    cell.setAttribute('aria-label', label + ' ' + cell.textContent);
+    return cell;
+  }
+  for (const {item, steps, physical} of scores) {
+    const row = document.createElement('div');
+    row.className = 'standing';
+    const name = document.createElement('span');
+    name.append(item.mark.cloneNode(), item.label);
     row.title = steps ? guide.checkpoints[steps - 1].querySelector('h3').textContent : 'No verified checkpoints yet';
-    row.append(item.mark.cloneNode(), item.label, percentage);
+    row.append(name, percent(steps, 'Progress'), percent(physical, 'Real hardware'));
     row.classList.toggle('no-result', steps === 0);
     board.append(row);
     item.row = row;
@@ -135,9 +150,60 @@ function resume() {
   });
 }
 
+// Longer chapters play on demand and never advance the platform carousel.
+function showChapter(item) {
+  player.hidden = standby.hidden = notice.hidden = true;
+  const menu = view === 'menu';
+  const title = menu ? 'Main menu' : 'Full gameplay';
+  const file = item.panel.querySelector('[data-part="' + view + '"]');
+  const heading = document.createElement('h3');
+  heading.textContent = title;
+  const description = menu
+    ? 'Campaign → Single Player → New Game → Difficulty'
+    : 'The Combat route follows Marcus from his cell to the jammed door in 2,064 inputs.';
+  note.replaceChildren(heading, item.reached ? description : 'No verified run for this platform yet.');
+  if (item.reached) {
+    const status = document.createElement('p');
+    status.textContent = 'Video not available yet.';
+    note.append(status);
+  }
+  if (!file) {
+    note.hidden = false;
+    return;
+  }
+  chapter.setAttribute('aria-label', item.name + ' · ' + title);
+  chapter.hidden = false;
+  chapter.src = file.href;
+  chapter.play().catch(error => {
+    if (error.name !== 'AbortError' && chapter.error) {
+      chapter.hidden = true;
+      note.hidden = false;
+    }
+  });
+}
+
+if (!stream) {
+  chapters.hidden = false;
+  for (const button of chapters.children) {
+    button.onclick = () => {
+      if (view === button.dataset.view) return;
+      view = button.dataset.view;
+      for (const option of chapters.children) option.setAttribute('aria-pressed', String(option === button));
+      select(current);
+    };
+  }
+}
+
 function select(item) {
   clearInterval(previewTimer);
   player.pause();
+  if (chapter.hasAttribute('src')) {
+    chapter.pause();
+    chapter.removeAttribute('src');
+    chapter.load();
+  }
+  note.hidden = chapter.hidden = true;
+  transport.hidden = view !== 'clip';
   current = item;
   for (const platform of platforms) {
     const selected = platform === item;
@@ -155,6 +221,7 @@ function select(item) {
   const name = document.createElement('span');
   name.textContent = item.name;
   byId('console').replaceChildren(item.mark.cloneNode(), name);
+  if (view !== 'clip') return showChapter(item);
   playbackState(false);
   const next = neighbor(1);
   byId('queue').textContent = 'Next · ' + next.label;

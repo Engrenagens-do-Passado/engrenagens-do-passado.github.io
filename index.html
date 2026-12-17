@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="oficina.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="roda.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="guia.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=hardware1">
+  <script src="guia.js?v=hardware1" defer></script>
 </head>
 <body id="topo">
   <a class="atalho" href="#progress">Skip to campaign progress</a>
@@ -115,9 +115,16 @@
           <h2 id="console"></h2>
           <a id="profile" href="#template-ps1">Template PS1</a>
         </div>
+        <div id="chapters" role="group" aria-label="Gameplay view" hidden>
+          <button data-view="clip" aria-pressed="true">Last 30 seconds</button>
+          <button data-view="menu" aria-pressed="false">Main menu</button>
+          <button data-view="run" aria-pressed="false">Full gameplay</button>
+        </div>
         <div class="screen">
           <video muted playsinline preload="auto" aria-label="Gameplay replay"></video>
           <video muted playsinline preload="auto" hidden aria-hidden="true"></video>
+          <video id="chapter" controls playsinline muted preload="none" hidden></video>
+          <div id="chapter-note" hidden></div>
           <p id="notice" role="status" hidden></p>
         </div>
         <div class="transport">
@@ -146,7 +153,7 @@
             <p>Aiming brings the camera over Marcus’s shoulder and shows the reticle and ammo count. Firing uses a separate input.</p>
           </details>
           <details>
-            <summary>Menus and settings</summary>
+            <summary>Main menu and settings</summary>
             <p>The menu includes difficulty, music and effects volume, brightness and camera sensitivity.</p>
           </details>
           <details>
@@ -203,6 +210,7 @@
         <aside id="standings" aria-labelledby="ranking" hidden>
           <h2 id="ranking">Standings</h2>
           <p>Verified steps vs. leader</p>
+          <div class="columns"><span>Platform</span><span>Progress</span><abbr title="Tested on real hardware">Real HW</abbr></div>
         </aside>
       </section>
       <section id="specs" aria-labelledby="tested">
@@ -252,10 +260,10 @@
           <p>No campaign test results available yet.</p>
           <p class="build">Build date unavailable</p>
         </article>
-        <article id="windows" data-reached="door" data-template="template-ps1">
+        <article id="windows" data-hardware="door" data-reached="door" data-template="template-ps1">
           <h3><img class="mark windows" src="logos/windows.svg" alt="">Windows</h3>
           <p>Tested on Windows · <b>DirectX 11 (DX11)</b></p>
-          <p>The native replay reached the door without a video capture.</p>
+          <p>The native PC replay reached the door without a video capture.</p>
           <p class="build">Built <time datetime="2026-12-17T01:40:27Z">Dec 17, 2026 · 01:40 UTC</time></p>
         </article>
         <article id="linux" data-template="template-ps1">
@@ -336,8 +344,8 @@
   <footer class="folha">
     <details>
       <summary>How we test the campaign</summary>
-      <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. Each console clip shows the last 30 seconds of its run.</p>
-      <p>Standings compare verified campaign checkpoints. The leader sets the 100% mark. A platform at 0% has no verified checkpoints yet. “Built by” gives the latest possible build time based on the test log.</p>
+      <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. The highlights show the last 30 seconds of each run. Full gameplay covers the tested section from the prison opening through the attempt to open the jammed door.</p>
+      <p>Standings compare verified campaign checkpoints. The leader sets the 100% mark. Progress counts all verified steps. Real HW counts only steps verified on the target hardware, including native Windows runs. A zero means no steps have been verified in that category. “Built by” gives the latest possible build time based on the test log.</p>
       <p>We test the Training choice and firing separately. Emulator footage documents the scenes shown. Hardware testing is a separate step.</p>
     </details>
     <a id="broadcast" href="?stream" hidden>Stream view</a>

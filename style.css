@@ -525,14 +525,14 @@ html.stream {
 .broadcast main {
   position: relative;
   width: 79rem;
-  padding: 0 0 0 11rem;
+  padding: 0 0 0 14rem;
   row-gap: .45rem;
   column-gap: 1rem;
-  grid-template-columns: 35rem 32rem;
+  grid-template-columns: 33rem 31rem;
   min-height: 38.5rem;
   grid-template-rows: auto 1fr;
 }
-.broadcast #platforms button { min-height: 2.18rem; font-size: 1.025rem; gap: .32rem; }
+.broadcast #platforms button { min-height: 2.18rem; font-size: 1rem; gap: .25rem; }
 .broadcast #platforms .mark { max-width: 1.65rem; }
 .broadcast h2 { font-size: 2.05rem; line-height: 1; }
 .broadcast .chamada { min-height: 2.52rem; padding-bottom: .35rem; }
@@ -547,6 +547,7 @@ html.stream {
 .broadcast li { padding-bottom: .58rem; }
 .broadcast li h3 { font-size: 1.32rem; line-height: 1.16; }
 .broadcast li p, .broadcast article p { line-height: 1.32; }
+.broadcast .screen { aspect-ratio: auto; height: 26.25rem; }
 .broadcast .transport { height: 2.6rem; }
 .broadcast .transport button { height: 2.4rem; }
 .broadcast #specs p { font-size: .98rem; }
@@ -608,69 +609,79 @@ main:has(#reel:not([hidden])) #specs .build { display: none; }
 }
 #stamp strong { color: var(--vermelho); margin-left: auto; }
 .stream #stamp .build { font: 700 1.15rem/1.1 var(--display); }
-#standings {
+#standings { margin-top: 1.75rem; }
+#standings p { color: var(--capa); font-weight: 600; margin: .35rem 0; }
+#standings .standing, #standings .columns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .2rem 1.2rem;
-  margin-top: 1.75rem;
-}
-#standings h2, #standings p { grid-column: 1 / -1; }
-#standings p { color: var(--capa); margin-bottom: .5rem; font-weight: 600; }
-#standings b { margin-left: auto; font-variant-numeric: tabular-nums; }
-#standings span:not(.no-result) b { color: var(--capa); }
-html:not(.broadcast) #standings span { padding-block: .19rem; border-bottom: 1px solid var(--fio); }
-html:not(.broadcast) #standings [aria-current] { background: #512032; text-decoration: none; }
-@media (max-width: 32rem) {
-  html:not(.broadcast) #standings { column-gap: .85rem; }
-  #standings span { font: 700 1rem/1.4 var(--display); }
-}
-@media (max-width: 23rem) {
-  html:not(.broadcast) #standings { grid-template-columns: 1fr; }
-}
-#standings span {
-  display: flex;
+  grid-template-columns: minmax(0, 1fr) 23% 23%;
+  text-align: right;
   align-items: center;
-  gap: .4rem;
-  font-weight: 600;
+  padding: .32rem .4rem;
+  font: 700 1.15rem/1.2 var(--display);
+  border-bottom: 1px solid var(--fio);
 }
+#standings .columns { color: var(--cinza); font-size: 1rem; }
+#standings .columns abbr { text-decoration: none; }
+#standings span { display: flex; align-items: center; gap: .4rem; }
+#standings b { color: #bcb0b8; font-variant-numeric: tabular-nums; }
+#standings b.verified { color: var(--capa); }
+#standings b.verified + b.verified { color: #90e0c0; }
 #standings .mark { width: 1.45rem; height: 1.15rem; }
-#standings .no-result { color: var(--cinza); }
-#standings [aria-current] { color: var(--vermelho); text-decoration: underline; text-underline-offset: .15em; }
-.stream #standings .mark:is(.ps2,.ps3,.psp,.psvita,.apple,.n3ds,.wii,.wiiu) { filter: brightness(0) invert(1); }
-.stream #standings .mark.webgpu { filter: brightness(1.65); }
+#standings .no-result { color: #c6bfc4; }
+#standings .no-result img { opacity: .62; }
+#standings [aria-current] { background: #512032; color: white; box-shadow: inset .2rem 0 var(--capa); }
+#standings .mark:is(.ps2,.ps3,.psp,.psvita,.apple,.n3ds,.wii,.wiiu) { filter: brightness(0) invert(1); }
+#standings .mark.webgpu { filter: brightness(1.65); }
 .broadcast #standings {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 10.25rem;
+  width: 13.35rem;
   margin: 0;
-  padding-bottom: .45rem;
+  padding-bottom: .35rem;
   display: flex;
   flex-flow: column;
-  gap: 0;
   background: #141217;
-  font: 700 1.05rem/1 var(--display);
+  font: 700 1rem/1 var(--display);
 }
 .broadcast #standings h2 {
-  padding: .42rem 0 .5rem;
-  font-size: 1.62rem;
+  padding: .32rem 0 .4rem;
+  font-size: 1.6rem;
   text-align: center;
   background: var(--punch) url("print.svg") center/25rem;
 }
-.broadcast #standings p {
-  margin: 0;
-  padding: .28rem .1rem;
-  text-align: center;
-  font: 700 1rem/1.2 var(--display);
-  background: #36222d;
+.broadcast #standings p { margin: 0; padding: .29rem 0; text-align: center; background: #36222d; }
+.broadcast #standings .standing, .broadcast #standings .columns { grid-template-columns: minmax(0, 1fr) 24% 25%; }
+.broadcast #standings .standing { flex: 1; padding-block: 0; font-size: 1rem; border: none; }
+.broadcast #standings .columns { font-size: .875rem; padding-block: .24rem; }
+#chapters {
+  display: flex;
+  border-block: 1px solid var(--fio);
+  margin-bottom: .55rem;
 }
-.broadcast #standings span { flex: 1; padding: 0 .4rem; font-weight: 700; }
-.broadcast #standings .no-result { color: #bfb3bd; }
-.broadcast #standings .no-result img { opacity: .62; }
-.broadcast #standings [aria-current] {
-  background: #512032;
-  color: white;
-  box-shadow: inset .2rem 0 var(--capa);
+#chapters button {
+  flex: 1;
+  font: 700 1.15rem/1.1 var(--display);
+  min-height: 2.75rem;
+  color: var(--cinza);
   text-decoration: none;
+}
+#chapters button[aria-pressed=true] { color: var(--capa); box-shadow: inset 0 -3px var(--capa); }
+#chapters button:hover { background: #43313d; }
+#chapter-note {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  background: var(--charcoal) url("print.svg");
+  padding: 1.25rem;
+  gap: .65rem;
+}
+#chapter-note h3 { margin: 0; font: 700 1.8rem/1.1 var(--display); }
+#chapter-note p { color: var(--cinza); font-size: .93rem; }
+main:has(#reel:not([hidden])) .recordings { display: none; }
+@media (max-width: 26rem) {
+  #chapters button { font-size: 1rem; }
+  #chapter-note { font-size: .9rem; }
 }
 
 /* The full guide keeps its scrolling layout and shares the broadcast masthead. */
