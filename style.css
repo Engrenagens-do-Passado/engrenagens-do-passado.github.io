@@ -715,3 +715,14 @@ main:has(#reel:not([hidden])) .recordings { display: none; }
 @media (max-width: 24rem) {
   .stream:not(.broadcast) #platforms button { font-size: .9rem; }
 }
+
+.proofs { margin-top: .75rem; border-top: 1px solid var(--fio); }
+.proofs summary { color: var(--capa); }
+.proofs p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem; padding-right: 0; font-size: .92rem; }
+.proofs time { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.broadcast .proofs, :not(.broadcast) > body #last-proof { display: none; }
+.broadcast .transport { gap: .1rem; padding-inline: .15rem .5rem; }
+.broadcast .transport button { width: 2.3rem; }
+.broadcast #last-proof { margin-inline: auto; color: var(--cinza); }
+.broadcast #queue { margin-left: auto; padding-right: 0; color: var(--capa); }
+.broadcast .transport span { white-space: nowrap; font: 700 1rem/1 var(--display); }

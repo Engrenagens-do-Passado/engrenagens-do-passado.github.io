@@ -12,10 +12,11 @@ const guide = {
     const title = panel.querySelector('h3');
     return {
       panel, reached: panel.dataset.reached, hardware: panel.dataset.hardware,
-      build: panel.querySelector('.build'),
+      build: panel.querySelector('.build'), lastTest: panel.querySelector('.proofs time')?.dateTime,
       mark: title.querySelector('img'), name: title.textContent,
       label: title.dataset.tab || title.textContent,
-      template: panel.dataset.template, clip: panel.dataset.clip
+      template: panel.dataset.template, clip: panel.dataset.clip,
+      alternates: panel.dataset.rotation?.split(' ') || []
     };
   })
 };
@@ -97,6 +98,34 @@ function updateBuild() {
   byId('stamp').replaceChildren(build);
 }
 
+function showLastProof(item) {
+  const label = byId('last-proof');
+  label.hidden = !item.lastTest;
+  if (item.lastTest) {
+    const stamp = new Date(item.lastTest);
+    const date = stamp.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    label.textContent = 'Test · ' + date + ' ' + item.lastTest.slice(11, 16) + ' UTC';
+  }
+}
+
+// Keep the encoder on the current clip when the public replay history changes.
+async function refreshProofs() {
+  try {
+    const response = await fetch('index.html', {cache: 'no-cache', signal: AbortSignal.timeout(15000)});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    for (const item of platforms) {
+      const date = page.getElementById(item.panel.id)?.querySelector('.proofs time')?.dateTime;
+      if (date && Number.isFinite(Date.parse(date)) && (!item.lastTest || date > item.lastTest)) item.lastTest = date;
+    }
+    showLastProof(current);
+  } catch (error) {
+    console.warn('Replay history unavailable. Keeping the previous results.', error);
+  } finally {
+    setTimeout(refreshProofs, 60000);
+  }
+}
+
 function neighbor(step) {
   return platforms[(platforms.indexOf(current) + step + platforms.length) % platforms.length];
 }
@@ -130,9 +159,29 @@ function playbackState(playing) {
   play.querySelector('path').setAttribute('d', playing ? 'M5 4h5v16H5zM14 4h5v16h-5z' : 'M6 4l14 8-14 8z');
 }
 
-function prepare(video, item) {
-  if (video.getAttribute('src') !== item.clip || video.error) {
-    video.src = item.clip;
+// Each console advances independently. Preloading must not consume a turn.
+const turns = new Map();
+let phase = 0;
+for (const item of platforms) {
+  if (!item.clip) continue;
+  let turn = phase++;
+  if (stream) {
+    try {
+      const saved = sessionStorage.getItem('turn-' + item.panel.id);
+      if (saved !== null && /^\d+$/.test(saved)) turn = Number(saved);
+    } catch { /* Storage can be unavailable in private browsing. */ }
+  }
+  turns.set(item, turn);
+}
+
+function sourceFor(item) {
+  if (!stream || !item.alternates.length) return item.clip;
+  return [item.clip, ...item.alternates][turns.get(item) % (1 + item.alternates.length)];
+}
+
+function prepare(video, source) {
+  if (video.getAttribute('src') !== source || video.error) {
+    video.src = source;
     video.muted = true;
   }
 }
@@ -214,6 +263,7 @@ function select(item) {
     else platform.row.removeAttribute('aria-current');
   }
   updateBuild();
+  if (stream) showLastProof(item);
   for (const [id, template] of guide.templates) template.hidden = id !== item.template;
   const profile = byId('profile');
   profile.textContent = guide.templates.get(item.template).querySelector('h3').textContent;
@@ -227,26 +277,33 @@ function select(item) {
   byId('queue').textContent = 'Next · ' + next.label;
   if (!item.clip) {
     showPreview('No gameplay footage yet.');
-    if (next.clip) prepare(standby, next);
+    if (next.clip) prepare(standby, sourceFor(next));
     return;
   }
 
   notice.hidden = true;
   bar.max = guide.gameplaySeconds;
-  if (standby.getAttribute('src') === item.clip) {
+  const source = sourceFor(item);
+  if (stream && item.alternates.length) {
+    const turn = turns.get(item) + 1;
+    turns.set(item, turn);
+    try { sessionStorage.setItem('turn-' + item.panel.id, String(turn)); }
+    catch { /* The in-memory rotation still works. */ }
+  }
+  if (standby.getAttribute('src') === source) {
     player.hidden = true;
     [player, standby] = [standby, player];
   }
   player.hidden = false;
   player.removeAttribute('aria-hidden');
-  player.setAttribute('aria-label', item.name + ' gameplay, the last 30 seconds of the Combat route');
+  player.setAttribute('aria-label', item.name + (stream ? ' · 30 seconds of campaign gameplay' : ' · Last 30 seconds of the Combat route'));
   standby.hidden = true;
   standby.setAttribute('aria-hidden', 'true');
-  prepare(player, item);
+  prepare(player, source);
   if (player.currentTime) player.currentTime = 0;
   showClock(0);
   if (advancing) resume();
-  if (next.clip) prepare(standby, next);
+  if (next.clip) prepare(standby, sourceFor(next));
 }
 
 for (const video of [player, standby]) {
@@ -308,6 +365,7 @@ platforms.forEach((item, i) => {
 });
 tabs.hidden = byId('reel').hidden = byId('broadcast').hidden = false;
 if (stream) {
+  setTimeout(refreshProofs, 60000);
   byId('profile').setAttribute('aria-label', 'Return to the full guide');
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') location.search = '';
