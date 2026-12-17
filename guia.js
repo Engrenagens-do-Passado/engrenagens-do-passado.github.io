@@ -5,11 +5,13 @@ const byId = id => document.getElementById(id);
 const guide = {
   previewSeconds: 5,
   gameplaySeconds: 30,
+  checkpoints: [...document.querySelectorAll('#progress ol li')],
   templates: new Map([...document.querySelectorAll('#templates article')].map(el => [el.id, el])),
   platforms: [...document.querySelectorAll('#specs article')].map(panel => {
     const title = panel.querySelector('h3');
     return {
-      panel, mark: title.querySelector('img'), name: title.textContent,
+      panel, reached: panel.dataset.reached, build: panel.querySelector('.build'),
+      mark: title.querySelector('img'), name: title.textContent,
       label: title.dataset.tab || title.textContent,
       template: panel.dataset.template, clip: panel.dataset.clip
     };
@@ -43,6 +45,46 @@ let previewStart;
 let [player, standby] = document.querySelectorAll('video');
 let current;
 let advancing = stream || !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Sort by verified checkpoint only. A missing video does not affect placement.
+function renderStandings() {
+  const board = byId('standings');
+  let place = 1;
+  for (const step of [...guide.checkpoints].reverse().concat(null)) {
+    const members = platforms.filter(item => item.reached === step?.id);
+    if (!members.length) continue;
+    const heading = document.createElement('h3');
+    heading.textContent = step
+      ? '#' + place + (members.length > 1 ? ' tie' : '') + ' · ' + step.querySelector('h3').textContent
+      : 'Unranked';
+    board.append(heading);
+    for (const item of members) {
+      const row = document.createElement('span');
+      row.append(item.mark.cloneNode(), item.label);
+      row.classList.toggle('unranked', !step);
+      board.append(row);
+      item.row = row;
+    }
+    place += members.length;
+  }
+  board.hidden = false;
+}
+
+function updateBuild() {
+  const build = current.build.cloneNode(true);
+  const time = build.querySelector('time');
+  if (time) {
+    const minutes = Math.floor((Date.now() - Date.parse(time.dateTime)) / 60000);
+    if (minutes >= 0) {
+      const [count, unit] = minutes < 60 ? [minutes, 'minute']
+        : minutes < 1440 ? [Math.floor(minutes / 60), 'hour'] : [Math.floor(minutes / 1440), 'day'];
+      const age = document.createElement('strong');
+      age.textContent = count ? new Intl.RelativeTimeFormat('en').format(-count, unit) : 'just now';
+      build.append(age);
+    }
+  }
+  byId('stamp').replaceChildren(build);
+}
 
 function neighbor(step) {
   return platforms[(platforms.indexOf(current) + step + platforms.length) % platforms.length];
@@ -106,7 +148,10 @@ function select(item) {
     platform.tab.setAttribute('aria-selected', String(selected));
     platform.tab.tabIndex = selected ? 0 : -1;
     platform.panel.hidden = !selected;
+    if (selected) platform.row.setAttribute('aria-current', 'true');
+    else platform.row.removeAttribute('aria-current');
   }
+  updateBuild();
   for (const [id, template] of guide.templates) template.hidden = id !== item.template;
   const profile = byId('profile');
   profile.textContent = guide.templates.get(item.template).querySelector('h3').textContent;
@@ -175,6 +220,10 @@ platforms.forEach((item, i) => {
   tab.id = 'tab-' + item.panel.id;
   tab.setAttribute('role', 'tab');
   tab.setAttribute('aria-controls', item.panel.id);
+  if (!item.clip) {
+    tab.classList.add('no-footage');
+    tab.setAttribute('aria-description', 'No gameplay footage yet.');
+  }
   tab.append(item.mark.cloneNode(), item.label);
   item.panel.setAttribute('role', 'tabpanel');
   item.panel.setAttribute('aria-labelledby', tab.id);
@@ -206,4 +255,6 @@ if (stream) {
   wide.addEventListener('change', fit);
   fit();
 }
+renderStandings();
+setInterval(updateBuild, 60000);
 select(platforms.find(item => '#' + item.panel.id === location.hash) || platforms[0]);
