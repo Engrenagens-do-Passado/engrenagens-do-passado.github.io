@@ -100,7 +100,7 @@ function showCheckpoint(item) {
 
 function updateBuild() {
   if (onConsole) {
-    byId('stamp').textContent = 'Manual play · Dec 17, 2026 · 04:40 UTC';
+    byId('stamp').textContent = current.panel.querySelector('.recordings').textContent;
     return;
   }
   const build = current.build.cloneNode(true);
