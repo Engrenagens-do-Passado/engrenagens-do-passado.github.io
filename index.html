@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="oficina.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="roda.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=proof1">
-  <script src="guia.js?v=rotation1" defer></script>
+  <link rel="stylesheet" href="style.css?v=coverage1">
+  <script src="guia.js?v=coverage1" defer></script>
 </head>
 <body id="topo">
   <a class="atalho" href="#progress">Skip to campaign progress</a>
@@ -186,7 +186,110 @@
           <h2 id="route">Campaign progress</h2>
           <strong>Act I · Ashes</strong>
         </div>
-        <p class="intro">The Combat replay follows <strong>2,064 inputs</strong> to the jammed door.</p>
+        <div id="coverage" role="group" aria-label="Verified project coverage">
+          <div class="metric" data-checklist="act-checks">
+            <div><b id="act-label">Act I</b> <strong>7.7%</strong></div>
+            <meter aria-labelledby="act-label" min="0" max="26" value="2">7.7%</meter>
+            <small><span>2 of 26</span> objectives</small>
+          </div>
+          <div class="metric" data-checklist="play-checks">
+            <div><b id="play-label">Gameplay</b> <strong>33.3%</strong></div>
+            <meter aria-labelledby="play-label" min="0" max="30" value="10">33.3%</meter>
+            <small><span>10 of 30</span> mechanics</small>
+          </div>
+        </div>
+        <div id="measurement">
+          <p>These figures cover the project as a whole. Each verified item counts once, regardless of how many platforms replay it.</p>
+          <details id="act-checks">
+            <summary>Act I objectives</summary>
+            <p>The original PC game has 26 objective prompts across eight chapters in Act I. Each prompt counts once, including branches and separate objective updates. The Combat replay confirms two in the first chapter, 14 Years After E-Day.</p>
+            <h4>Prison</h4>
+            <div class="checklist" role="list">
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Leave the cell area</span>
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Open the jammed door</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Reach the guards’ quarters</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Reach the cell blocks</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Follow Dom to the blocks</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Use the security switch</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Shoot both breakers</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Return for the second breaker</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Reach the extraction yard</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Board the helicopter</span>
+            </div>
+            <h4>Embry Square</h4>
+            <div class="checklist" role="list">
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Start the search for Alpha</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Inspect the bodies by the hole</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Resume the search for Alpha</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Clear the Troika position</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Seal the emergence holes</span>
+            </div>
+            <h4>House of Sovereigns</h4>
+            <div class="checklist" role="list">
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Get inside the building</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Search for Alpha</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Rescue the stranded soldier</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Recover Alpha and the resonator</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Begin the Seeder hunt</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Reduce the count to two</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Reduce the count to one</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Secure the landing zone</span>
+            </div>
+            <h4>Tomb</h4>
+            <div class="checklist" role="list">
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Find an exit</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Lead the Berserker outside</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Defeat the Berserker</span>
+            </div>
+          </details>
+          <details id="play-checks">
+            <summary>Gameplay mechanics</summary>
+            <p>We grouped the PC tutorials into 30 distinct actions, combining repeated prompts and excluding menu confirmations and cutscene controls. A check means the shared campaign logic passed a targeted test. Individual ports still need their own verification.</p>
+            <h4>Movement and cover</h4>
+            <div class="checklist" role="list">
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Move on foot</span>
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Turn and tilt the camera</span>
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Roadie run</span>
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Enter and leave cover</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Walk quietly</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Dodge roll</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Swat turn</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Vault over cover</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Slip around a corner</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Select a special cover move</span>
+            </div>
+            <h4>Weapons and combat</h4>
+            <div class="checklist" role="list">
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Aim over the shoulder</span>
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Fire a weapon</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Switch weapons</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Reload manually</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Active reload</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Melee and chainsaw attacks</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Throw a grenade</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Close an emergence hole</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Use the Hammer of Dawn</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Kill a Seeder with the Hammer</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Charge and fire the Torque Bow</span>
+            </div>
+            <h4>Interaction and squad</h4>
+            <div class="checklist" role="list">
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Check objectives</span>
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Focus on a point of interest</span>
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Choose a route</span>
+              <span role="listitem"><i role="img" aria-label="Verified">✓</i> Kick open a door</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Use switches and pick up items</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Revive a squadmate</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Give squad orders</span>
+            </div>
+            <h4>Vehicles</h4>
+            <div class="checklist" role="list">
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Drive the vehicle</span>
+              <span role="listitem"><i role="img" aria-label="Not yet verified">–</i> Operate the UV turret</span>
+            </div>
+          </details>
+        </div>
+        <p class="intro">The first chapter starts in Marcus’s prison cell.</p>
         <ol>
           <li id="menu"><time datetime="PT0S">00:00</time>
             <div><h3>New campaign</h3><p>After the studio logos, the player picks a difficulty.</p></div>
@@ -204,10 +307,10 @@
             <div><h3>Prison hall</h3><p>The camera tilts up to the skylight and back to Marcus.</p></div>
           </li>
           <li id="door" aria-current="step"><time datetime="PT162S">02:42</time>
-            <div><h3>Jammed door</h3><p>The replay ends as Marcus tries to open the door.</p></div>
+            <div><h3>Jammed door</h3><p>Marcus kicks the door open at the end of the replay.</p></div>
           </li>
         </ol>
-        <p class="legenda">Approximate times from the original PC run.</p>
+        <p class="legenda">Combat route · 2,064 inputs · Approximate PC times.</p>
         <aside id="standings" aria-labelledby="ranking" hidden>
           <h2 id="ranking">Standings</h2>
           <p>Verified steps vs. leader</p>
@@ -408,7 +511,7 @@
   <footer class="folha">
     <details>
       <summary>How we test the campaign</summary>
-      <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. Replay history lists recording times in UTC. The build date belongs to the featured version. The highlights show the last 30 seconds of each run. Full gameplay covers the tested section from the prison opening through the attempt to open the jammed door.</p>
+      <p>We recorded the inputs in the original PC game. Replaying the same sequence lets us compare Marcus’s position and camera angle across ports. Replay history lists recording times in UTC. The build date belongs to the featured version. The highlights show the last 30 seconds of each run. The tested section runs from the prison opening through the door kick.</p>
       <p>Standings compare verified campaign checkpoints. The leader sets the 100% mark. Progress counts all verified steps. Real HW counts only steps verified on the target hardware, including native Windows runs. A zero means no steps have been verified in that category. “Built by” gives the latest possible build time based on the test log.</p>
       <p>We test the Training choice and firing separately. Emulator footage documents the scenes shown. Hardware testing is a separate step.</p>
     </details>

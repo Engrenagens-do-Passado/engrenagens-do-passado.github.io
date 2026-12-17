@@ -540,11 +540,10 @@ html.stream {
 .broadcast #progress .chamada { border-bottom: 2px solid var(--punch); }
 .broadcast #features, .broadcast #templates, .broadcast footer,
 .broadcast #specs .chamada, .broadcast #specs h3 { display: none; }
-.broadcast #specs { border-top: 2px solid var(--fio); padding-top: .55rem; margin-top: .65rem; }
-.broadcast .intro { margin: .45rem 0 0; font-size: 1.0625rem; }
-.broadcast .intro strong { color: var(--capa); }
-.broadcast ol { padding-top: .65rem; }
-.broadcast li { padding-bottom: .58rem; }
+.broadcast #specs { border-top: 2px solid var(--fio); padding-top: .38rem; margin-top: .4rem; }
+.broadcast .intro, .broadcast #measurement { display: none; }
+.broadcast ol { padding-top: .48rem; }
+.broadcast li { padding-bottom: .54rem; }
 .broadcast li h3 { font-size: 1.32rem; line-height: 1.16; }
 .broadcast li p, .broadcast article p { line-height: 1.32; }
 .broadcast .screen { aspect-ratio: auto; height: 26.25rem; }
@@ -726,3 +725,60 @@ main:has(#reel:not([hidden])) .recordings { display: none; }
 .broadcast #last-proof { margin-inline: auto; color: var(--cinza); }
 .broadcast #queue { margin-left: auto; padding-right: 0; color: var(--capa); }
 .broadcast .transport span { white-space: nowrap; font: 700 1rem/1 var(--display); }
+
+/* Project-wide coverage stays separate from per-platform standings. */
+#coverage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 1.4rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--fio);
+  font: 700 1.45rem/1.1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.metric { --fill: var(--capa); }
+.metric + .metric { --fill: #90e0c0; }
+.metric > div { display: flex; align-items: baseline; justify-content: space-between; }
+.metric strong { font-size: 1.25em; color: var(--fill); }
+.metric small { display: block; font-size: 1.05rem; color: var(--cinza); }
+.metric meter {
+  display: block;
+  width: 100%;
+  height: .48rem;
+  margin: .38rem 0;
+  background: #52444e;
+  border: 0;
+  appearance: none;
+}
+.metric meter::-webkit-meter-bar { height: 100%; background: #52444e; border: 0; border-radius: 0; }
+.metric meter::-webkit-meter-optimum-value { background: var(--fill); }
+.metric meter::-moz-meter-bar { background: var(--fill); }
+#measurement > p { font-size: .95rem; color: var(--cinza); margin: .75rem 0 .4rem; }
+#measurement summary, #measurement h4 { color: var(--capa); }
+#measurement details + details summary, #measurement details + details h4 { color: #90e0c0; }
+#measurement h4 { margin: 0 0 .4rem; }
+.checklist { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .35rem .9rem; margin-bottom: 1.25rem; }
+.checklist span { display: flex; gap: .45rem; color: var(--cinza); line-height: 1.35; }
+.checklist i { min-width: 1rem; font-style: normal; font-weight: 700; text-align: center; }
+.checklist [aria-label="Verified"] { color: #90e0c0; }
+.broadcast #coverage {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  font-size: 1.18rem;
+  padding: .53rem 0;
+  white-space: nowrap;
+}
+.broadcast .metric { display: flex; align-items: baseline; gap: .4rem; }
+.broadcast .metric strong, .broadcast .metric meter { display: none; }
+.broadcast .metric small { font-size: 1.1rem; }
+.broadcast .metric small::before { content: "\00B7\00A0"; }
+.broadcast .metric small span { color: var(--fill); }
+@media (max-width: 32rem) {
+  #coverage { gap: .8rem; font-size: 1.1rem; }
+  .metric small { font-size: .95rem; }
+}
+@media (max-width: 23rem) {
+  #coverage { grid-template-columns: 1fr; }
+}

@@ -6,6 +6,7 @@ const stream = new URLSearchParams(location.search).has('stream');
 const guide = {
   previewSeconds: stream ? 2 : 5,
   gameplaySeconds: 30,
+  coverage: [...document.querySelectorAll('#coverage .metric')],
   checkpoints: [...document.querySelectorAll('#progress ol li')],
   templates: new Map([...document.querySelectorAll('#templates article')].map(el => [el.id, el])),
   platforms: [...document.querySelectorAll('#specs article')].map(panel => {
@@ -108,6 +109,24 @@ function showLastProof(item) {
   }
 }
 
+// Count unique checklist items, independently of replay and platform totals.
+function updateCoverage(page) {
+  for (const metric of guide.coverage) {
+    const list = page.getElementById(metric.dataset.checklist);
+    if (!list) continue;
+    const total = list.querySelectorAll('[role="listitem"]').length;
+    const passed = list.querySelectorAll('[aria-label="Verified"]').length;
+    if (!total || passed > total) continue;
+    const meter = metric.querySelector('meter');
+    const percent = (100 * passed / total).toFixed(1) + '%';
+    meter.max = total;
+    meter.value = passed;
+    meter.textContent = percent;
+    metric.querySelector('strong').textContent = percent;
+    metric.querySelector('small span').textContent = passed + ' of ' + total;
+  }
+}
+
 // Keep the encoder on the current clip when the public replay history changes.
 async function refreshProofs() {
   try {
@@ -118,6 +137,7 @@ async function refreshProofs() {
       const date = page.getElementById(item.panel.id)?.querySelector('.proofs time')?.dateTime;
       if (date && Number.isFinite(Date.parse(date)) && (!item.lastTest || date > item.lastTest)) item.lastTest = date;
     }
+    updateCoverage(page);
     showLastProof(current);
   } catch (error) {
     console.warn('Replay history unavailable. Keeping the previous results.', error);
@@ -375,6 +395,7 @@ if (stream) {
   wide.addEventListener('change', fit);
   fit();
 }
+updateCoverage(document);
 renderStandings();
 setInterval(updateBuild, 60000);
 select(platforms.find(item => '#' + item.panel.id === location.hash) || platforms[0]);
